@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+Disallow: /articles/drafts/
+Disallow: /content/articles.json
+Disallow: /_audit/
+Disallow: /screenshots/
+Disallow: /scripts/
+
+Sitemap: https://mythoslearn.com/sitemap.xml
