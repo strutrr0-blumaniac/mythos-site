@@ -10,7 +10,9 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "artist": "Hubertl",
     "credit": "Own work",
-    "bytes": 2606901
+    "bytes": 2606901,
+    "status": "retired",
+    "note": "Retired in Mission 003: nineteenth-century rooftop statue in Vienna, weak relevance to classical Athens."
   },
   {
     "local_path": "assets/images/heroes/parthenon-east.jpg",
@@ -23,7 +25,9 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "artist": "Sanjay ach",
     "credit": "Own work",
-    "bytes": 593428
+    "bytes": 593428,
+    "status": "retired",
+    "note": "Retired in Mission 003: identification with the Persephone essay was not secure."
   },
   {
     "local_path": "assets/images/articles/weighing-heart.jpg",
@@ -36,7 +40,9 @@
     "license_url": "",
     "artist": "Unknown author Unknown author",
     "credit": "https://www.britishmuseum.org/collection/image/685280001",
-    "bytes": 1027311
+    "bytes": 1027311,
+    "status": "retired",
+    "note": "Retired in Mission 003: this sheet of the Papyrus of Ani does not show the weighing scene it was captioned with."
   },
   {
     "local_path": "assets/images/articles/yggdrasil-heine.jpg",
@@ -48,8 +54,11 @@
     "license": "Public domain",
     "license_url": "",
     "artist": "Friedrich Wilhelm Heine",
-    "credit": "W\u00e4gner, Wilhelm (1886). Asgard and the gods . London: Swan Sonnenschein, Le Bas &amp; Lowrey. Page 27.",
-    "bytes": 1494250
+    "credit": "Wägner, Wilhelm (1886). Asgard and the gods . London: Swan Sonnenschein, Le Bas &amp; Lowrey. Page 27.",
+    "bytes": 1494250,
+    "master": "media/masters/yggdrasil-heine.jpg",
+    "served_as": "assets/img/yggdrasil-heine-*.webp",
+    "status": "in use"
   },
   {
     "local_path": "assets/images/articles/gundestrup-cernunnos.jpg",
@@ -60,9 +69,12 @@
     "downloaded_url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Gundestrup_antlered_figure.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "artist": "derivative work: Fuzzypeg \u2605 Detail_of_antlered_figure_on_the_Gundestrup_Cauldron.jpg : Bloodofox",
+    "artist": "derivative work: Fuzzypeg ★ Detail_of_antlered_figure_on_the_Gundestrup_Cauldron.jpg : Bloodofox",
     "credit": "Detail_of_antlered_figure_on_the_Gundestrup_Cauldron.jpg",
-    "bytes": 202618
+    "bytes": 202618,
+    "master": "media/masters/gundestrup-cernunnos.jpg",
+    "served_as": "assets/img/gundestrup-cernunnos-*.webp",
+    "status": "in use"
   },
   {
     "local_path": "assets/images/articles/vesta-priestess.jpg",
@@ -75,7 +87,10 @@
     "license_url": "https://creativecommons.org/licenses/by/4.0",
     "artist": "APK",
     "credit": "Own work",
-    "bytes": 1419402
+    "bytes": 1419402,
+    "master": "media/masters/vesta-priestess.jpg",
+    "served_as": "assets/img/vesta-priestess-*.webp",
+    "status": "in use"
   },
   {
     "local_path": "assets/images/traditions/roman-forum.jpg",
@@ -88,7 +103,9 @@
     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
     "artist": "",
     "credit": "",
-    "bytes": 63394
+    "bytes": 63394,
+    "status": "retired",
+    "note": "Retired in Mission 003: tourist photograph with scaffolding and railings."
   },
   {
     "local_path": "assets/images/traditions/nefertari.jpg",
@@ -101,20 +118,26 @@
     "license_url": "",
     "artist": "Maler der Grabkammer der Nefertari",
     "credit": "The Yorck Project (2002) 10.000 Meisterwerke der Malerei (DVD-ROM), distributed by DIRECTMEDIA Publishing GmbH. ISBN : 3936122202 .",
-    "bytes": 341035
+    "bytes": 341035,
+    "master": "media/masters/nefertari.jpg",
+    "served_as": "assets/img/nefertari-*.webp",
+    "status": "in use"
   },
   {
     "local_path": "assets/images/traditions/rok-stone.jpg",
     "usage": "Norse tradition",
-    "commons_title": "File:R\u00f6kstenen 1.JPG",
+    "commons_title": "File:Rökstenen 1.JPG",
     "page_url": "https://commons.wikimedia.org/wiki/File:R%C3%B6kstenen_1.JPG",
     "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/R%C3%B6kstenen_1.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
     "downloaded_url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/R%C3%B6kstenen_1.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "license": "CC BY 1.0",
     "license_url": "https://creativecommons.org/licenses/by/1.0",
-    "artist": "Bengt Olof \u00c5RADSSON",
+    "artist": "Bengt Olof ÅRADSSON",
     "credit": "Own work",
-    "bytes": 579369
+    "bytes": 579369,
+    "master": "media/masters/rok-stone.jpg",
+    "served_as": "assets/img/rok-stone-*.webp",
+    "status": "in use"
   },
   {
     "local_path": "assets/images/traditions/abu-simbel-nefertari.jpg",
@@ -127,7 +150,10 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "artist": "Diego Delso",
     "credit": "Own work",
-    "bytes": 873143
+    "bytes": 873143,
+    "master": "media/masters/abu-simbel-nefertari.jpg",
+    "served_as": "assets/img/abu-simbel-nefertari-*.webp",
+    "status": "not displayed; master not kept in the repository"
   },
   {
     "local_path": "assets/images/traditions/greek-athena.jpg",
@@ -141,7 +167,9 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "artist": "Caeciliusinhorto",
     "credit": "Own work",
-    "bytes": 235171
+    "bytes": 235171,
+    "status": "retired",
+    "note": "Retired in Mission 003: out-of-focus gallery snapshot."
   },
   {
     "local_path": "assets/images/articles/newark-torc.jpg",
@@ -155,7 +183,10 @@
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "artist": "Newark_and_Sedgeford_torcs_at_the_British_Museum.jpg : Portable Antiquities Scheme from London, England derivative work: BabelStone ( talk )",
     "credit": "Newark_and_Sedgeford_torcs_at_the_British_Museum.jpg",
-    "bytes": 122762
+    "bytes": 122762,
+    "master": "media/masters/newark-torc.jpg",
+    "served_as": "assets/img/newark-torc-*.webp",
+    "status": "in use"
   },
   {
     "local_path": "assets/images/articles/janus-vatican.jpg",
@@ -169,7 +200,10 @@
     "license_url": "",
     "artist": "Fubar Obfusco at en.wikipedia",
     "credit": "Transferred from en.wikipedia to Commons by Zscout370 using CommonsHelper .",
-    "bytes": 280479
+    "bytes": 280479,
+    "master": "media/masters/janus-vatican.jpg",
+    "served_as": "assets/img/janus-vatican-*.webp",
+    "status": "in use"
   },
   {
     "local_path": "assets/images/traditions/celtic.jpg",
@@ -181,8 +215,58 @@
     "downloaded_url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Gundestrup_antlered_figure.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "artist": "derivative work: Fuzzypeg \u2605 Detail_of_antlered_figure_on_the_Gundestrup_Cauldron.jpg : Bloodofox",
+    "artist": "derivative work: Fuzzypeg ★ Detail_of_antlered_figure_on_the_Gundestrup_Cauldron.jpg : Bloodofox",
     "credit": "Detail_of_antlered_figure_on_the_Gundestrup_Cauldron.jpg",
-    "bytes": 447500
+    "bytes": 447500,
+    "status": "retired",
+    "note": "Retired in Mission 003: duplicate of the Gundestrup image, used on an essay about medieval Irish literature."
+  },
+  {
+    "master": "media/masters/athena-amphora.jpg",
+    "usage": "Today's Wonder, Athena essay, Greek gallery",
+    "title": "Terracotta Panathenaic prize amphora, attributed to the Euphiletos Painter, ca. 530 BCE. Rogers Fund, 1914 (14.130.12)",
+    "page_url": "https://www.metmuseum.org/art/collection/search/248902",
+    "original_url": "https://images.metmuseum.org/CRDImages/gr/original/DP245712.jpg",
+    "api_record": "https://collectionapi.metmuseum.org/public/collection/v1/objects/248902",
+    "license": "Public domain (Met Open Access, CC0)",
+    "verified": "isPublicDomain: true in the Met collection API, checked 2026-12-16",
+    "status": "in use",
+    "added": "Mission 003"
+  },
+  {
+    "master": "media/masters/amphora-runners.jpg",
+    "usage": "Held, not displayed",
+    "title": "Same object, reverse (footrace)",
+    "page_url": "https://www.metmuseum.org/art/collection/search/248902",
+    "original_url": "https://images.metmuseum.org/CRDImages/gr/original/DP245711.jpg",
+    "api_record": "https://collectionapi.metmuseum.org/public/collection/v1/objects/248902",
+    "license": "Public domain (Met Open Access, CC0)",
+    "verified": "isPublicDomain: true in the Met collection API, checked 2026-12-16",
+    "status": "not displayed; master not kept in the repository",
+    "added": "Mission 003"
+  },
+  {
+    "master": "media/masters/eleusinian-relief.jpg",
+    "usage": "Persephone essay",
+    "title": "Ten marble fragments of the Great Eleusinian Relief, Roman, ca. 27 BCE–14 CE. Rogers Fund, 1914 (14.130.9)",
+    "page_url": "https://www.metmuseum.org/art/collection/search/248899",
+    "original_url": "https://images.metmuseum.org/CRDImages/gr/original/DT203390.jpg",
+    "api_record": "https://collectionapi.metmuseum.org/public/collection/v1/objects/248899",
+    "license": "Public domain (Met Open Access, CC0)",
+    "verified": "isPublicDomain: true in the Met collection API, checked 2026-12-16",
+    "status": "in use",
+    "added": "Mission 003"
+  },
+  {
+    "master": "media/masters/nauny-weighing.jpg",
+    "usage": "Object of the Day, Weighing of the heart essay",
+    "title": "Book of the Dead for the Chantress of Amun, Nauny, ca. 1050 BCE. Rogers Fund, 1930 (30.3.31)",
+    "page_url": "https://www.metmuseum.org/art/collection/search/548344",
+    "original_url": "https://images.metmuseum.org/CRDImages/eg/original/DT11633.jpg",
+    "api_record": "https://collectionapi.metmuseum.org/public/collection/v1/objects/548344",
+    "license": "Public domain (Met Open Access, CC0)",
+    "verified": "isPublicDomain: true in the Met collection API, checked 2026-12-16",
+    "status": "in use",
+    "added": "Mission 003"
   }
 ]

@@ -1,31 +1,30 @@
 {
   "wonder": {
-    "question": "Why did Athens choose an olive over a sea-god\u2019s spring?",
-    "lede": "Civic myth turns a botanical gift into an argument about what a city should value \u2014 continuity over spectacle.",
+    "question": "Why did Athens choose an olive over a sea-god’s spring?",
+    "lede": "Civic myth turns a botanical gift into an argument about what a city should value — continuity over spectacle.",
     "essay_id": "athena-and-the-olive",
     "image": {
-      "src": "assets/images/heroes/athena-khm.webp",
-      "fallback": "assets/images/heroes/athena-khm.jpg",
-      "alt": "Bronze Athena crowning the Kunsthistorisches Museum, Vienna",
-      "credit": "Photo: Haefer \u00b7 CC BY-SA 4.0 \u00b7 Wikimedia Commons"
-    }
+      "desktop": "athena-amphora-detail",
+      "mobile": "athena-amphora-detail",
+      "caption": "Athena on a prize jar that once held oil from her sacred olives."
+    },
+    "emphasis": "olive"
   },
   "object": {
-    "id": "papyrus-ani-weighing",
-    "title": "Papyrus of Ani \u2014 weighing of the heart",
-    "period": "New Kingdom, c. 1250 BCE (tradition of the Book of the Dead)",
-    "culture": "Ancient Egyptian",
-    "institution": "British Museum",
-    "explanation": "This sheet shows the deceased\u2019s heart weighed against the feather of Maat before Osiris. It is ritual literature made visible: ethics rendered as a balance, not a slogan.",
-    "canonical_source": "British Museum, Papyrus of Ani (Book of the Dead)",
-    "source_url": "https://www.britishmuseum.org/collection",
-    "image": {
-      "src": "assets/images/articles/weighing-heart-lg.webp",
-      "fallback": "assets/images/articles/weighing-heart-lg.jpg",
-      "alt": "Judgment scene from the Papyrus of Ani",
-      "credit": "Papyrus of Ani \u00b7 public domain \u00b7 British Museum / Wikimedia Commons",
-      "license": "Public domain"
-    },
+    "id": "nauny-book-of-the-dead",
+    "image": "nauny-weighing",
+    "detail": "nauny-weighing-detail",
+    "title": "The heart on the scale",
+    "object": "Book of the Dead of Nauny",
+    "period": "Third Intermediate Period, ca. 1050 BCE",
+    "culture": "Egyptian",
+    "medium": "Papyrus, paint",
+    "dimensions": "5.2 m long, 35 cm high",
+    "institution": "The Metropolitan Museum of Art, New York",
+    "accession": "30.3.31",
+    "explanation": "Nauny, a chantress of Amun, stands in the hall of judgment while Anubis steadies a balance. In one pan lies her heart; in the other sits a small figure of Maat, truth and right order. Osiris waits at the right to receive her.",
+    "significance": "The scene turns an ethical idea into something that can be pointed at. A life is not argued over; it is weighed.",
+    "source_url": "https://www.metmuseum.org/art/collection/search/548344",
     "related": [
       {
         "id": "weighing-of-the-heart",
@@ -35,7 +34,7 @@
       {
         "id": "entity-maat",
         "kind": "entity",
-        "why": "Maat is the feather on the scale \u2014 truth as measurable order."
+        "why": "Maat is the feather on the scale — truth as measurable order."
       }
     ]
   },
@@ -61,7 +60,7 @@
       }
     ],
     "answer": "b",
-    "explanation": "Pseudo-Apollodorus (Library 3.14.1) recounts Athena\u2019s olive against Poseidon\u2019s salt spring (or horse, in some variants). Herodotus (8.55) separately remembers the sacred olive\u2019s resilience after the Persian burning of the Acropolis.",
+    "explanation": "Pseudo-Apollodorus (Library 3.14.1) recounts Athena’s olive against Poseidon’s salt spring (or horse, in some variants). Herodotus (8.55) separately remembers the sacred olive’s resilience after the Persian burning of the Acropolis.",
     "source": "Pseudo-Apollodorus, Library 3.14.1; compare Herodotus, Histories 8.55.",
     "essay_id": "athena-and-the-olive"
   },
@@ -70,7 +69,7 @@
     "targets": [
       {
         "essay_id": "horned-one-on-the-cauldron",
-        "teaser": "An antlered figure on silver \u2014 name him carefully."
+        "teaser": "An antlered figure on silver — name him carefully."
       },
       {
         "essay_id": "janus-of-thresholds",

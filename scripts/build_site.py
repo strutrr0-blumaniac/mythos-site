@@ -1,180 +1,80 @@
 #!/usr/bin/env python3
-"""Mission 002 public site builder.
+"""Mythos Learn site builder (Mission 003).
 
-Reads editorial sources, validates, writes ONLY approved-for-build published
-artifacts into public/. Drafts never enter the public tree.
+Two targets, one pipeline:
+
+  python3 scripts/build_site.py            -> preview/  (editorial preview)
+  python3 scripts/build_site.py --release  -> public/   (production artifact)
+
+The preview contains every essay whose status is "published", including essays
+still awaiting PM sign-off. It is marked noindex, its robots.txt disallows all
+crawling, and every page carries a visible preview notice.
+
+The release artifact contains only essays whose approval status is
+"pm_approved". A status of "published" is NOT treated as approval. If the
+homepage's daily features depend on unapproved essays the release build stops
+and writes nothing.
+
+Drafts and editorial source files never enter either tree.
 """
 from __future__ import annotations
 
+import argparse
+import hashlib
 import json
 import pathlib
 import re
 import shutil
 import sys
 from datetime import date
-from html import escape
+from html import escape as esc
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ED = ROOT / "editorial"
-PUBLIC = ROOT / "public"
-TEMPLATES = ROOT / "templates" / "partials"
+TEMPLATES = ROOT / "templates"
+SITE = "https://mythoslearn.com/"
 TODAY = date.today().isoformat()
 YEAR = date.today().year
+APPROVED = "pm_approved"
 
 TRADITIONS = [
-    ("greek", "Greek", "Hymns, civic myth, gods", "traditions/greek-athena"),
-    ("roman", "Roman", "Thresholds, hearth, empire", "traditions/roman-forum"),
-    ("norse", "Norse", "Eddas, tree, doom", "traditions/rok-stone"),
-    ("egyptian", "Egyptian", "Maat, tombs, judgment", "traditions/nefertari"),
-    ("celtic", "Celtic", "Objects, Otherworld, care", "traditions/celtic"),
+    {
+        "slug": "greek", "name": "Greek", "image": "athena-amphora-detail",
+        "blurb": "Hymns, civic myth and the gods of the city.",
+        "note": "Greek material here begins with literary and civic traditions. Local cults varied; we cite specific texts.",
+    },
+    {
+        "slug": "roman", "name": "Roman", "image": "janus-vatican",
+        "blurb": "Thresholds, the public hearth and the offices of ritual.",
+        "note": "Roman essays emphasise ritual institutions and literary framing while flagging legendary early history as tradition.",
+    },
+    {
+        "slug": "norse", "name": "Norse", "image": "rok-stone",
+        "blurb": "The Eddas, the world-tree and the doom of the gods.",
+        "note": "Sources are medieval Icelandic: invaluable and mediated. We distinguish poetry, Snorri, and modern reception.",
+    },
+    {
+        "slug": "egyptian", "name": "Egyptian", "image": "nefertari",
+        "blurb": "Maat, the tomb and the judgment of the heart.",
+        "note": "Egyptian religion spans millennia. Essays stay tethered to named objects and text traditions.",
+    },
+    {
+        "slug": "celtic", "name": "Celtic", "image": "gundestrup-cernunnos",
+        "blurb": "Worked metal, the Otherworld and the limits of naming.",
+        "note": "“Celtic” names a family of cultures. Object essays and Irish literary essays stay methodologically distinct.",
+    },
 ]
+TRAD_BY_NAME = {t["name"]: t for t in TRADITIONS}
+KIND_PLURAL = {"figure": "Figures", "symbol": "Symbols", "artifact": "Artifacts", "place": "Places"}
+LEGAL = ["privacy", "terms", "support", "delete-account"]
 
 
 class BuildError(Exception):
     pass
 
 
-def load_json(path: pathlib.Path):
+def load(path: pathlib.Path):
     return json.loads(path.read_text())
-
-
-def tpl(name: str, **ctx) -> str:
-    text = (TEMPLATES / name).read_text()
-    for k, v in ctx.items():
-        text = text.replace("{{ " + k + " }}", str(v))
-        text = text.replace("{{" + k + "}}", str(v))
-    # leave unresolved tags empty if optional
-    text = re.sub(r"\{\{\s*[\w]+\s*\}\}", "", text)
-    return text
-
-
-def validate(articles, entities, relationships, daily):
-    errors = []
-    ids = [a["id"] for a in articles["items"]]
-    if len(ids) != len(set(ids)):
-        errors.append("duplicate article ids")
-    for a in articles["items"]:
-        if not re.fullmatch(r"[a-z0-9\-]+", a["id"]):
-            errors.append(f"invalid slug: {a['id']}")
-        if a["status"] == "published":
-            if not a.get("sources"):
-                errors.append(f"published missing sources: {a['id']}")
-            if not a.get("hero"):
-                errors.append(f"published missing hero: {a['id']}")
-            for key in ("src", "fallback", "alt", "credit"):
-                if key not in a["hero"]:
-                    errors.append(f"hero missing {key}: {a['id']}")
-    ent_ids = {e["id"] for e in entities["entities"]}
-    pub_ids = {a["id"] for a in articles["items"] if a["status"] == "published"}
-    for rel in relationships["relationships"]:
-        for end in (rel["from"], rel["to"]):
-            if end.startswith("entity-"):
-                if end not in ent_ids:
-                    errors.append(f"broken entity rel: {end}")
-            elif end not in pub_ids and end not in ids:
-                errors.append(f"broken rel endpoint: {end}")
-            if "why" not in rel or len(rel["why"]) < 12:
-                errors.append(f"weak relationship why: {rel}")
-    # daily refs
-    for key in ("essay_id",):
-        if daily["wonder"]["essay_id"] not in pub_ids:
-            errors.append("wonder essay not published")
-        if daily["challenge"]["essay_id"] not in pub_ids:
-            errors.append("challenge essay not published")
-    for t in daily["discover"]["targets"]:
-        if t["essay_id"] not in pub_ids:
-            errors.append(f"discover target not published: {t['essay_id']}")
-    if errors:
-        raise BuildError("\n".join(errors))
-
-
-def chrome(root: str, current: str = ""):
-    def cur(key):
-        return ' aria-current="page"' if current == key else ""
-
-    header = tpl(
-        "header.html",
-        root=root,
-        brand_current=cur("home") if current == "home" else "",
-        cur_explore=cur("explore"),
-        cur_search=cur("search"),
-        cur_essays=cur("essays"),
-        cur_support=cur("support"),
-    )
-    return header
-
-
-def page_shell(title, description, path, root, current, body, og_image=None, extra_scripts="", robots_meta="", og_type="website"):
-    canon = f"https://mythoslearn.com/{path}" if path else "https://mythoslearn.com/"
-    if og_image and "assets/" in og_image:
-        og = "https://mythoslearn.com/" + og_image.split("assets/", 1)[0].replace("../", "") 
-        # normalize
-        rel = og_image
-        while rel.startswith("../"):
-            rel = rel[3:]
-        if rel.startswith("assets/"):
-            og = "https://mythoslearn.com/" + rel.replace(".webp", ".jpg")
-        else:
-            og = "https://mythoslearn.com/assets/images/heroes/athena-khm.jpg"
-    else:
-        og = "https://mythoslearn.com/assets/images/heroes/athena-khm.jpg"
-    head = tpl(
-        "head.html",
-        title=escape(title),
-        description=escape(description),
-        canonical=canon,
-        og_type=og_type,
-        og_image=og,
-        root=root,
-        robots_meta=robots_meta,
-    )
-    foot = tpl("footer.html", root=root, year=YEAR, extra_scripts=extra_scripts)
-    return head + chrome(root, current) + body + foot
-
-
-def render_body(blocks, footnotes):
-    out = []
-    for b in blocks:
-        t = b.get("type")
-        text = escape(b.get("text", ""))
-        # convert [n] markers if present
-        text = re.sub(r"\[(\d+)\]", r'<a class="fn-ref" href="#fn\1" id="fnref\1">[\1]</a>', text)
-        if t == "p":
-            out.append(f"<p>{text}</p>")
-        elif t == "h2":
-            out.append(f"<h2>{text}</h2>")
-        elif t == "pull":
-            out.append(f'<p class="pull">{text}</p>')
-    return "\n".join(out)
-
-
-def related_html(article_id, relationships, by_id, entities_by_id, root_prefix="../"):
-    items = []
-    for rel in relationships:
-        if rel["from"] != article_id:
-            continue
-        target = rel["to"]
-        why = escape(rel["why"])
-        if target.startswith("entity-"):
-            ent = entities_by_id.get(target)
-            if not ent:
-                continue
-            href = f"{root_prefix}entities/{target}.html"
-            label = escape(ent["name"])
-            meta = escape(ent["kind"] + " · " + ent["tradition"])
-        else:
-            art = by_id.get(target)
-            if not art or art["status"] != "published":
-                continue
-            href = f"{root_prefix}articles/{target}.html"
-            label = escape(art["title"])
-            meta = escape(art["tradition"] + " · essay")
-        items.append(
-            f'<li><a href="{href}">{label}</a><span class="why">{why}</span><span class="meta">{meta}</span></li>'
-        )
-    if not items:
-        return "<li><span class=\"meta\">Connections appear as the archive grows.</span></li>"
-    return "\n".join(items)
 
 
 def write(path: pathlib.Path, content: str):
@@ -182,569 +82,900 @@ def write(path: pathlib.Path, content: str):
     path.write_text(content)
 
 
-def copy_static():
-    if PUBLIC.exists():
-        shutil.rmtree(PUBLIC)
-    PUBLIC.mkdir()
-    for name in ("assets", "css", "js"):
-        shutil.copytree(ROOT / name, PUBLIC / name)
-    # do not copy editorial or content sources into public
+def plural(n: int, word: str, many: str | None = None) -> str:
+    return f"{n} {word if n == 1 else (many or word + 's')}"
 
 
-def build_articles(published, by_id, relationships, entities_by_id):
-    for item in published:
-        root = "../"
-        hero = item["hero"]
-        src = hero["src"].replace("../", "")
-        fallback = hero["fallback"].replace("../", "")
-        fns = item.get("footnotes") or [
-            {"id": f"fn{i+1}", "text": s} for i, s in enumerate(item.get("sources", []))
-        ]
-        # inject simple footnote refs into last paragraph if none present
-        blocks = json.loads(json.dumps(item.get("body", [])))
-        if blocks and not any("[" in (b.get("text") or "") for b in blocks):
-            for i, fn in enumerate(fns[:3], start=1):
-                # append to last prose paragraph
-                for b in reversed(blocks):
-                    if b.get("type") == "p":
-                        b["text"] = b["text"] + f" [{i}]"
-                        break
-        fn_list = "".join(
-            f'<li id="{escape(fn["id"])}">{escape(fn["text"])} <a href="#fnref{fn["id"][2:]}" class="fn-back">Back</a></li>'
-            if fn["id"].startswith("fn")
-            else f'<li id="{escape(fn["id"])}">{escape(fn["text"])}</li>'
-            for fn in fns
+# --------------------------------------------------------------------------
+# validation
+# --------------------------------------------------------------------------
+def validate(articles, entities, relationships, daily, images, manifest):
+    errors = []
+    items = articles["items"]
+    ids = [a["id"] for a in items]
+    if len(ids) != len(set(ids)):
+        errors.append("duplicate article ids")
+    pub_ids = {a["id"] for a in items if a["status"] == "published"}
+
+    def check_image(name, where):
+        if name not in images:
+            errors.append(f"{where}: image '{name}' missing from editorial/images.json")
+            return
+        if name not in manifest:
+            errors.append(f"{where}: image '{name}' has no built variants (run scripts/build_images.py)")
+        for key in ("alt", "credit", "license"):
+            if not images[name].get(key):
+                errors.append(f"{where}: image '{name}' missing {key}")
+
+    for a in items:
+        if not re.fullmatch(r"[a-z0-9\-]+", a["id"]):
+            errors.append(f"invalid slug: {a['id']}")
+        if a["status"] == "published":
+            if not a.get("sources"):
+                errors.append(f"published missing sources: {a['id']}")
+            if a["tradition"] not in TRAD_BY_NAME:
+                errors.append(f"unknown tradition: {a['id']}")
+            if a.get("hero"):
+                check_image(a["hero"]["image"], a["id"])
+    ent_ids = {e["id"] for e in entities}
+    for rel in relationships:
+        for end in (rel["from"], rel["to"]):
+            if end.startswith("entity-"):
+                if end not in ent_ids:
+                    errors.append(f"broken entity rel: {end}")
+            elif end not in ids:
+                errors.append(f"broken rel endpoint: {end}")
+        if len(rel.get("why", "")) < 12:
+            errors.append(f"weak relationship why: {rel}")
+    if daily["wonder"]["essay_id"] not in pub_ids:
+        errors.append("wonder essay not published")
+    if daily["challenge"]["essay_id"] not in pub_ids:
+        errors.append("challenge essay not published")
+    for t in daily["discover"]["targets"]:
+        if t["essay_id"] not in pub_ids:
+            errors.append(f"discover target not published: {t['essay_id']}")
+    for key in ("desktop", "mobile"):
+        check_image(daily["wonder"]["image"][key], "wonder")
+    check_image(daily["object"]["image"], "object")
+    check_image(daily["object"]["detail"], "object")
+    for t in TRADITIONS:
+        check_image(t["image"], f"tradition {t['slug']}")
+    if errors:
+        raise BuildError("\n".join(errors))
+
+
+# --------------------------------------------------------------------------
+# builder
+# --------------------------------------------------------------------------
+class Site:
+    def __init__(self, out: pathlib.Path, preview: bool, assume_approved: bool = False):
+        self.out = out
+        self.preview = preview
+        self.assume_approved = assume_approved
+        articles = load(ED / "articles.json")
+        self.entities_all = load(ED / "entities.json")["entities"]
+        self.rels = load(ED / "relationships.json")["relationships"]
+        self.daily = load(ED / "daily.json")
+        self.images = load(ED / "images.json")["images"]
+        self.manifest = load(ROOT / "content" / "images.json")
+        validate(articles, self.entities_all, self.rels, self.daily, self.images, self.manifest)
+
+        published = [a for a in articles["items"] if a["status"] == "published"]
+        if preview or assume_approved:
+            self.essays = published
+        else:
+            self.essays = [a for a in published if (a.get("approval") or {}).get("status") == APPROVED]
+        self.awaiting = [a["id"] for a in published if (a.get("approval") or {}).get("status") != APPROVED]
+        self.by_id = {a["id"]: a for a in self.essays}
+        self.entities = [e for e in self.entities_all if any(x in self.by_id for x in e.get("related_essays", []))]
+        self.ent_by_id = {e["id"]: e for e in self.entities}
+        self.assets_v = ""
+
+    # ---- release gate ----------------------------------------------------
+    def gate(self):
+        if self.preview:
+            return
+        need = {
+            "Today's Wonder": self.daily["wonder"]["essay_id"],
+            "Daily Challenge": self.daily["challenge"]["essay_id"],
+        }
+        blocked = [f"{label} depends on '{eid}'" for label, eid in need.items() if eid not in self.by_id]
+        if not self.essays or blocked:
+            lines = [
+                "RELEASE BLOCKED: content is awaiting PM sign-off.",
+                f"  approved essays: {len(self.essays)}",
+                f"  awaiting sign-off: {len(self.awaiting)} ({', '.join(self.awaiting)})",
+            ] + [f"  {b}" for b in blocked] + [
+                "  Record approvals in editorial/articles.json (approval.status = \"pm_approved\").",
+                "  Nothing was written. Use the default preview build for review.",
+            ]
+            raise BuildError("\n".join(lines))
+
+    # ---- images ----------------------------------------------------------
+    def img_url(self, root, name, w, ext="webp"):
+        return f"{root}assets/img/{name}-{w}.{ext}"
+
+    def srcset(self, root, name):
+        m = self.manifest[name]
+        return ", ".join(f"{self.img_url(root, name, w)} {w}w" for w in m["widths"])
+
+    def picture(self, root, name, sizes, eager=False, mobile=None, alt=None, mobile_sizes="100vw"):
+        m = self.manifest[name]
+        meta = self.images[name]
+        alt_text = meta["alt"] if alt is None else alt
+        sources = ""
+        if mobile and mobile != name:
+            sources += f'<source media="(max-width: 47.99rem)" type="image/webp" srcset="{self.srcset(root, mobile)}" sizes="{mobile_sizes}">'
+        sources += f'<source type="image/webp" srcset="{self.srcset(root, name)}" sizes="{sizes}">'
+        load_attr = 'fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"'
+        return (
+            f'<picture>{sources}<img src="{root}assets/img/{m["fallback"]}" width="{m["width"]}" height="{m["height"]}" '
+            f'alt="{esc(alt_text)}" {load_attr}></picture>'
         )
-        # fix back links simply
-        fn_list = "".join(
-            f'<li id="fn{i}"><span class="fn-mark">[{i}]</span> {escape(fn["text"])}</li>'
-            for i, fn in enumerate(fns, start=1)
+
+    def preload(self, root, name, sizes, mobile=None):
+        if mobile and mobile != name:
+            return (
+                f'<link rel="preload" as="image" type="image/webp" media="(max-width: 47.99rem)" imagesrcset="{self.srcset(root, mobile)}" imagesizes="100vw" fetchpriority="high">'
+                f'<link rel="preload" as="image" type="image/webp" media="(min-width: 48rem)" imagesrcset="{self.srcset(root, name)}" imagesizes="{sizes}" fetchpriority="high">'
+            )
+        return f'<link rel="preload" as="image" type="image/webp" imagesrcset="{self.srcset(root, name)}" imagesizes="{sizes}" fetchpriority="high">'
+
+    def thumb(self, root, name, sizes="7rem"):
+        m = self.manifest[name]
+        small = [w for w in m["widths"] if w <= 960] or m["widths"][:1]
+        srcset = ", ".join(f"{self.img_url(root, name, w)} {w}w" for w in small)
+        return (
+            f'<img src="{self.img_url(root, name, small[0])}" srcset="{srcset}" sizes="{sizes}" '
+            f'width="{m["width"]}" height="{m["height"]}" alt="" loading="lazy" decoding="async">'
         )
-        body = f'''
-<main id="main">
-  <div class="reading-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Reading progress"></div>
-  <header class="article-hero wrap">
-    <p class="meta">{escape(item["tradition"])} · {escape(item["kind"])} · {item.get("reading_minutes", 3)} min read</p>
-    <h1>{escape(item["title"])}</h1>
-    <p class="dek">{escape(item["dek"])}</p>
-  </header>
-  <figure class="article-figure wrap">
-    <picture>
-      <source type="image/webp" srcset="{root}{escape(src)}">
-      <img src="{root}{escape(fallback)}" alt="{escape(hero.get("alt",""))}" width="1400" height="900" loading="eager">
-    </picture>
-    <figcaption>{escape(hero.get("credit",""))}</figcaption>
-  </figure>
-  <article class="prose">
-    {render_body(blocks, fns)}
-  </article>
-  <section class="sources wrap" aria-labelledby="sources-title">
-    <h2 id="sources-title">Sources</h2>
-    <ol class="footnotes">{fn_list}</ol>
-  </section>
-  <section class="related wrap" aria-labelledby="related-title">
-    <h2 id="related-title">Connected discoveries</h2>
-    <ul class="related-list">
-      {related_html(item["id"], relationships, by_id, entities_by_id, root_prefix=root)}
-    </ul>
-  </section>
-  <section class="continue-band wrap" aria-labelledby="continue-title">
-    <h2 id="continue-title">Continue in Mythos</h2>
-    <p>Save pathways, quiz yourself, and explore cross-links in the Mythos app — in development. This essay stays free to read here.</p>
-    <p><a class="btn" href="{root}index.html#continue">App updates</a>
-       <a class="btn btn-ghost" href="mailto:support@struthersstudio.com?subject=Mythos%20app%20interest">Email Struthers Studios</a></p>
-  </section>
-</main>
-'''
-        html = page_shell(
-            f"{item['title']} — Mythos Learn",
-            item.get("summary") or item.get("dek"),
-            f"articles/{item['id']}.html",
-            root,
-            "essays",
-            body,
-            og_image=fallback,
-            extra_scripts=f'<script src="{root}js/reading.js" defer></script>',
-            og_type="article",
+
+    def credit_line(self, name, short=False):
+        meta = self.images[name]
+        parts = [meta.get("object"), meta.get("date"), meta["credit"], meta["license"]]
+        if short:
+            parts = [meta.get("object"), meta.get("date"), meta["credit"].split(" · ")[0], meta["license"].split(" (")[0]]
+        return " · ".join(p for p in parts if p)
+
+    # ---- chrome ----------------------------------------------------------
+    def shell(self, *, title, description, path, root, current, body, og_image=None, og_type="website",
+              preload="", tradition=None, index=True):
+        canon = SITE + path
+        og = SITE + "assets/img/" + self.manifest[og_image or "athena-amphora-detail"]["fallback"]
+        robots = '<meta name="robots" content="noindex, nofollow">' if (self.preview or not index) else ""
+
+        def cur(key):
+            return ' aria-current="page"' if current == key else ""
+
+        head = (TEMPLATES / "partials" / "head.html").read_text()
+        header = (TEMPLATES / "partials" / "header.html").read_text()
+        footer = (TEMPLATES / "partials" / "footer.html").read_text()
+        flag = (
+            '<aside class="preview-flag" aria-label="Preview notice">Editorial preview · awaiting PM approval · not indexed</aside>'
+            if self.preview else ""
         )
-        write(PUBLIC / "articles" / f"{item['id']}.html", html)
+        ctx = {
+            "title": esc(title), "description": esc(description), "canonical": canon, "og_type": og_type,
+            "og_image": og, "root": root, "robots_meta": robots, "preload": preload, "v": self.assets_v,
+            "body_attrs": f' data-tradition="{tradition}"' if tradition else "",
+            "cur_home": cur("home"), "cur_explore": cur("explore"), "cur_essays": cur("essays"),
+            "cur_search": cur("search"), "cur_app": cur("app"), "year": str(YEAR), "preview_flag": flag,
+        }
+        html = head + header + body + footer
+        for k, v in ctx.items():
+            html = html.replace("{{ " + k + " }}", v)
+        left = re.findall(r"\{\{\s*\w+\s*\}\}", html)
+        if left:
+            raise BuildError(f"unresolved template tags in {path or 'index'}: {sorted(set(left))}")
+        return html
 
+    # ---- shared fragments --------------------------------------------------
+    def essay_hero(self, a):
+        return (a.get("hero") or {}).get("image")
 
-def build_entities(entities, published_by_id):
-    for ent in entities:
-        root = "../"
-        essays = []
-        for eid in ent.get("related_essays", []):
-            a = published_by_id.get(eid)
-            if a:
-                essays.append(
-                    f'<li><a href="{root}articles/{a["id"]}.html">{escape(a["title"])}</a><span class="meta">{escape(a["tradition"])}</span></li>'
-                )
-        body = f'''
-<main id="main" class="wrap entity-page">
-  <p class="kicker">{escape(ent["kind"])} · {escape(ent["tradition"])}</p>
-  <h1>{escape(ent["name"])}</h1>
-  <p class="dek">{escape(ent["summary"])}</p>
-  <p class="meta">Also known as: {escape(", ".join(ent.get("aliases", [])))}</p>
-  <h2>Sources</h2>
-  <ul>{"".join(f"<li>{escape(s)}</li>" for s in ent.get("sources", []))}</ul>
-  <h2>Essays</h2>
-  <ul class="related-list">{"".join(essays) or "<li>None linked yet.</li>"}</ul>
-</main>
-'''
-        html = page_shell(
-            f"{ent['name']} — Mythos Learn",
-            ent["summary"],
-            f"entities/{ent['id']}.html",
-            root,
-            "explore",
-            body,
+    def entry(self, root, a, sizes="7rem", show_tradition=True):
+        name = self.essay_hero(a)
+        label = f'{esc(a["tradition"])} · Essay' if show_tradition else "Essay"
+        thumb = f'<span class="entry-thumb">{self.thumb(root, name, sizes)}</span>' if name else ""
+        cls = "entry entry--thumb" if name else "entry"
+        return (
+            f'<li class="{cls}" data-tradition="{TRAD_BY_NAME[a["tradition"]]["slug"]}"><a href="{root}articles/{a["id"]}.html">{thumb}'
+            f'<p class="label">{label}</p><h3>{esc(a["title"])}</h3>'
+            f'<p>{esc(a["summary"])}</p><span class="meta entry-min">{a.get("reading_minutes", 3)} min</span></a></li>'
         )
-        write(PUBLIC / "entities" / f"{ent['id']}.html", html)
 
+    def door(self, root, target, why, sizes="(min-width: 56rem) 26vw, 8rem"):
+        why = esc(why)
+        if target.startswith("entity-"):
+            ent = self.ent_by_id.get(target)
+            if not ent:
+                return ""
+            slug = TRAD_BY_NAME[ent["tradition"]]["slug"]
+            kind = ent["kind"].capitalize()
+            return (
+                f'<li class="door door--record" data-tradition="{slug}"><a href="{root}entities/{target}.html">'
+                f'<span class="label"><span>{kind}</span><span>{esc(ent["tradition"])}</span></span>'
+                f'<span class="door-title"><span>{esc(ent["name"])}</span></span>'
+                f'<span class="door-why">{why}</span>'
+                f'<span class="door-kind" aria-hidden="true">{kind}</span>'
+                f'<span class="meta door-more">Open the record</span></a></li>'
+            )
+        art = self.by_id.get(target)
+        if not art:
+            return ""
+        slug = TRAD_BY_NAME[art["tradition"]]["slug"]
+        name = self.essay_hero(art)
+        media = (
+            f'<span class="door-thumb">{self.thumb(root, name, sizes)}</span>' if name
+            else '<span class="door-kind" aria-hidden="true">Essay</span>'
+        )
+        cls = "door door--essay" if name else "door door--record"
+        return (
+            f'<li class="{cls}" data-tradition="{slug}"><a href="{root}articles/{target}.html">'
+            f'<span class="label"><span>Essay</span><span>{esc(art["tradition"])}</span></span>'
+            f'<span class="door-title"><span>{esc(art["title"])}</span></span>'
+            f'<span class="door-why">{why}</span>{media}'
+            f'<span class="meta door-more">{art.get("reading_minutes", 3)} min read</span></a></li>'
+        )
 
-def build_home(daily, published):
-    root = ""
-    wonder = daily["wonder"]
-    obj = daily["object"]
-    challenge = daily["challenge"]
-    discover = daily["discover"]
-    choices = "".join(
-        f'<button type="button" class="challenge-choice" data-choice="{escape(c["id"])}" aria-describedby="challenge-status">{escape(c["label"])}</button>'
-        for c in challenge["choices"]
-    )
-    essays = [a for a in published][:5]
-    feature_items = []
-    thumb_map = {
-        "persephone-and-the-return": "thumbs/parthenon-east.webp",
-        "weighing-of-the-heart": "thumbs/weighing-heart.webp",
-        "yggdrasil-the-binding-tree": "thumbs/yggdrasil-heine.webp",
-        "janus-of-thresholds": "thumbs/janus-vatican.webp",
-        "horned-one-on-the-cauldron": "thumbs/gundestrup-cernunnos.webp",
-        "athena-and-the-olive": "heroes/athena-khm.webp",
-    }
-    for a in essays:
-        if a["id"] == wonder["essay_id"]:
-            continue
-        img = thumb_map.get(a["id"], "thumbs/parthenon-east.webp")
-        feature_items.append(f'''
-        <li class="reveal">
-          <a href="articles/{a["id"]}.html">
-            <img src="assets/images/{img}" alt="" width="200" height="200" loading="lazy">
-            <div>
-              <div class="meta">{escape(a["tradition"])} · essay</div>
-              <h3>{escape(a["title"])}</h3>
-              <p>{escape(a["summary"])}</p>
-            </div>
-            <span class="arrow">Read</span>
-          </a>
-        </li>''')
-    trad_links = "".join(
-        f'<a href="explore/{slug}.html"><strong>{name}</strong><span>{blurb}</span></a>'
-        for slug, name, blurb, _ in TRADITIONS
-    )
-    discover_json = escape(json.dumps(discover["targets"]))
-    body = f'''
-<main id="main">
-  <section class="hero hero-wonder wrap" aria-labelledby="wonder-title">
-    <div class="hero-copy">
-      <p class="kicker">Today’s Wonder</p>
-      <h1 id="wonder-title">{escape(wonder["question"])}</h1>
-      <p class="lede">{escape(wonder["lede"])}</p>
-      <div class="hero-actions">
-        <a class="btn" href="articles/{escape(wonder["essay_id"])}.html">Read the story</a>
-        <a class="btn btn-ghost" href="#discover">Discover something new</a>
-      </div>
-      <p class="hero-meta">{escape(wonder["image"]["credit"])}</p>
+    def invite(self, root, slim=False):
+        if slim:
+            return f'''
+<aside class="invite invite--slim wrap" aria-label="The Mythos app">
+  <div class="invite-inner">
+    <img src="{root}assets/images/brand/logo-144.webp" width="144" height="144" alt="" loading="lazy">
+    <p>This essay stays free to read here. The Mythos app, in development, is planned to keep your place across pathways like this one. <a href="{root}index.html#app">About the app</a></p>
+  </div>
+</aside>'''
+        return f'''
+<section class="invite wrap" id="app" aria-labelledby="app-title">
+  <div class="invite-inner">
+    <div>
+      <img src="{root}assets/images/brand/logo-144.webp" width="144" height="144" alt="" loading="lazy">
+      <h2 id="app-title">Continue in <em>Mythos</em></h2>
     </div>
-    <figure class="hero-figure">
-      <picture>
-        <source type="image/webp" srcset="{escape(wonder["image"]["src"])}">
-        <img src="{escape(wonder["image"]["fallback"])}" width="1200" height="1500" alt="{escape(wonder["image"]["alt"])}" fetchpriority="high">
-      </picture>
-      <figcaption>Wonder first — then follow the sources.</figcaption>
+    <div class="invite-body">
+      <p class="lede">Mythos Learn is the reading room. The Mythos app, now in development, is planned as the place to keep going: bookmarks, quizzes and side-by-side comparison of traditions.</p>
+      <p>It has not launched, and there is no sign-up form here. If you would like to hear when it does, write to us and a person will reply.</p>
+      <p class="invite-actions">
+        <a class="go" href="mailto:support@struthersstudio.com?subject=Notify%20me%20about%20Mythos">Email for launch news</a>
+        <a class="go" href="{root}support.html">Support and corrections</a>
+      </p>
+    </div>
+  </div>
+</section>'''
+
+    # ---- home ------------------------------------------------------------
+    def build_home(self):
+        root = ""
+        d = self.daily
+        wonder, obj, ch, disc = d["wonder"], d["object"], d["challenge"], d["discover"]
+        lead = self.by_id[wonder["essay_id"]]
+        trad = TRAD_BY_NAME[lead["tradition"]]
+        desk, mob = wonder["image"]["desktop"], wonder["image"]["mobile"]
+        lead_sizes = "(min-width: 86rem) 46rem, (min-width: 60rem) 54vw, 100vw"
+        q = esc(re.sub(r"(?<=\w)-(?=\w)", "\u2011", wonder["question"]))
+        if wonder.get("emphasis"):
+            q = q.replace(esc(wonder["emphasis"]), f'<em>{esc(wonder["emphasis"])}</em>', 1)
+
+        others = [a for a in self.essays if a["id"] != lead["id"]]
+        feature = next((a for a in others if self.essay_hero(a) and self.manifest[self.essay_hero(a)]["height"] > self.manifest[self.essay_hero(a)]["width"]), None)
+        rest, seen = [], {lead["tradition"], feature["tradition"]} if feature else {lead["tradition"]}
+        for a in others:
+            if feature and a["id"] == feature["id"]:
+                continue
+            if a["tradition"] not in seen:
+                rest.append(a)
+                seen.add(a["tradition"])
+        for a in others:
+            if len(rest) >= 4:
+                break
+            if a not in rest and (not feature or a["id"] != feature["id"]):
+                rest.append(a)
+        rest = rest[:4]
+        shelf_feature = ""
+        if feature:
+            fname = self.essay_hero(feature)
+            shelf_feature = f'''
+        <article class="shelf-feature" data-tradition="{TRAD_BY_NAME[feature["tradition"]]["slug"]}">
+          <a href="articles/{feature["id"]}.html">
+            <span class="frame">{self.thumb(root, fname, "(min-width: 62rem) 22vw, 40vw")}</span>
+            <span>
+              <span class="label">{esc(feature["tradition"])} · Essay</span>
+              <h3>{esc(feature["title"])}</h3>
+              <p>{esc(feature["dek"])}</p>
+              <span class="meta">{feature.get("reading_minutes", 3)} min read</span>
+            </span>
+          </a>
+        </article>'''
+        shelf_items = "".join(
+            f'<li><a href="articles/{a["id"]}.html"><p class="label">{esc(a["tradition"])}</p><h3>{esc(a["title"])}</h3><p>{esc(a["summary"])}</p></a></li>'
+            for a in rest
+        )
+
+        related = ""
+        for r in obj.get("related", []):
+            if r["id"].startswith("entity-"):
+                ent = self.ent_by_id.get(r["id"])
+                if not ent:
+                    continue
+                related += f'<li><a href="entities/{r["id"]}.html"><span class="label">{ent["kind"].capitalize()}</span><strong>{esc(ent["name"])}</strong><span class="why">{esc(r["why"])}</span></a></li>'
+            else:
+                art = self.by_id.get(r["id"])
+                if not art:
+                    continue
+                related += f'<li><a href="articles/{r["id"]}.html"><span class="label">Essay</span><strong>{esc(art["title"])}</strong><span class="why">{esc(r["why"])}</span></a></li>'
+        oimg = self.images[obj["image"]]
+        tomb = "".join(
+            f"<dt>{k}</dt><dd>{v}</dd>" for k, v in [
+                ("Object", esc(obj["object"])), ("Date", esc(obj["period"])), ("Culture", esc(obj["culture"])),
+                ("Medium", esc(obj["medium"])), ("Size", esc(obj["dimensions"])),
+                ("Collection", f'{esc(obj["institution"])}, {esc(obj["accession"])}'),
+                ("Image", f'{esc(oimg["credit"])}. {esc(oimg["license"])}. <a href="{esc(obj["source_url"])}" rel="noopener">Museum record</a>'),
+            ]
+        )
+        keys = "ABCDEFGH"
+        choices = "".join(
+            f'<button type="button" class="challenge-choice" data-choice="{esc(c["id"])}"><span class="choice-key" aria-hidden="true">{keys[i]}</span><span class="choice-text">{esc(c["label"])}</span><span class="choice-flag"></span></button>'
+            for i, c in enumerate(ch["choices"])
+        )
+        ch_data = json.dumps({"answer": ch["answer"], "explanation": ch["explanation"], "source": ch["source"]}).replace("</", "<\\/")
+
+        counts = {t["name"]: sum(1 for a in self.essays if a["tradition"] == t["name"]) for t in TRADITIONS}
+        galleries = "".join(
+            f'<li data-tradition="{t["slug"]}"><a href="explore/{t["slug"]}.html"><span class="name">{t["name"]}</span>'
+            f'<span class="what">{esc(t["blurb"])} <span class="meta">{plural(counts[t["name"]], "essay")}</span></span>'
+            f'<span class="thumb">{self.thumb(root, t["image"], "9rem")}</span></a></li>'
+            for t in TRADITIONS if counts[t["name"]]
+        )
+        targets = [t for t in disc["targets"] if t["essay_id"] in self.by_id]
+        targets_json = esc(json.dumps(targets), quote=True)
+
+        body = f'''
+<main id="main">
+  <section class="lead wrap" aria-labelledby="wonder-title" data-tradition="{trad["slug"]}">
+    <div class="lead-copy">
+      <p class="label">Today’s Wonder · <a href="explore/{trad["slug"]}.html">{trad["name"]}</a></p>
+      <h1 id="wonder-title">{q}</h1>
+      <p class="lede">{esc(wonder["lede"])}</p>
+      <a class="go" href="articles/{lead["id"]}.html">Read the story <span class="meta">{lead.get("reading_minutes", 3)} min</span></a>
+    </div>
+    <figure class="lead-figure">
+      <a href="articles/{lead["id"]}.html" tabindex="-1" aria-hidden="true">{self.picture(root, desk, lead_sizes, eager=True, mobile=mob)}</a>
+      <figcaption class="cap"><span class="cap-text">{esc(wonder["image"]["caption"])}</span> <span class="credit">{esc(self.credit_line(desk, short=True))}</span></figcaption>
     </figure>
   </section>
 
-  <section class="section split-panel" id="object" aria-labelledby="object-title">
-    <div class="wrap split">
+  <section class="shelf wrap" aria-labelledby="shelf-title">
+    <div class="sec-head"><h2 id="shelf-title">Also on the table</h2><a class="go" href="articles/index.html">All {len(self.essays)} essays</a></div>
+    <div class="shelf-grid">{shelf_feature}
+      <ol class="shelf-list">{shelf_items}</ol>
+    </div>
+  </section>
+
+  <section class="object night" id="object" aria-labelledby="object-title">
+    <div class="wrap">
+      <p class="label object-top"><span>Object of the Day</span><span>{esc(obj["culture"])}, {esc(obj["period"].split(", ")[-1])}</span></p>
       <figure class="object-figure">
-        <picture>
-          <source type="image/webp" srcset="{escape(obj["image"]["src"])}">
-          <img src="{escape(obj["image"]["fallback"])}" alt="{escape(obj["image"]["alt"])}" width="1200" height="900" loading="lazy">
-        </picture>
-        <figcaption>{escape(obj["image"]["credit"])} · {escape(obj["image"]["license"])}</figcaption>
+        {self.picture(root, obj["image"], "(min-width: 86rem) 86rem, 100vw", mobile=obj["detail"], mobile_sizes="92vw", alt=self.images[obj["image"]]["alt"])}
       </figure>
-      <div>
-        <p class="kicker">Object of the Day</p>
-        <h2 id="object-title">{escape(obj["title"])}</h2>
-        <p class="meta">{escape(obj["culture"])} · {escape(obj["period"])}</p>
-        <p>{escape(obj["explanation"])}</p>
-        <p class="meta">Holding institution: {escape(obj["institution"])}. Canonical reference: {escape(obj["canonical_source"])}.</p>
-        <p><a class="btn btn-ghost" href="articles/weighing-of-the-heart.html">Related essay</a>
-           <a class="btn btn-ghost" href="entities/entity-maat.html">Maat</a></p>
+      <div class="object-body">
+        <div>
+          <h2 id="object-title">{esc(obj["title"])}</h2>
+          <p class="lede">{esc(obj["explanation"])}</p>
+          <p class="object-note">{esc(obj["significance"])}</p>
+          <ul class="object-links">{related}</ul>
+        </div>
+        <dl class="tombstone">{tomb}</dl>
       </div>
     </div>
   </section>
 
-  <section class="section" id="challenge" aria-labelledby="challenge-title">
-    <div class="wrap challenge" data-answer="{escape(challenge["answer"])}">
-      <p class="kicker">Daily Mythology Challenge</p>
-      <h2 id="challenge-title">{escape(challenge["prompt"])}</h2>
-      <div class="challenge-choices" role="group" aria-labelledby="challenge-title">{choices}</div>
-      <div id="challenge-status" class="challenge-status" role="status" aria-live="polite"></div>
-      <div id="challenge-reveal" class="challenge-reveal" hidden>
-        <p id="challenge-explanation"></p>
-        <p class="meta" id="challenge-source"></p>
-        <p><a href="articles/{escape(challenge["essay_id"])}.html">Read the supporting essay</a></p>
-      </div>
-      <script type="application/json" id="challenge-data">{json.dumps({"answer": challenge["answer"], "explanation": challenge["explanation"], "source": challenge["source"]})}</script>
-    </div>
-  </section>
-
-  <section class="section" id="discover" aria-labelledby="discover-title">
-    <div class="wrap discover-band">
+  <section class="challenge-sec tone-2" id="challenge" aria-labelledby="challenge-title">
+    <div class="wrap challenge" data-answer="{esc(ch["answer"])}">
       <div>
-        <h2 id="discover-title">{escape(discover["label"])}</h2>
-        <p>A working path into a published essay — no fake randomness, no empty categories.</p>
+        <p class="label">Daily Challenge</p>
+        <h2 id="challenge-title">{esc(ch["prompt"])}</h2>
+        <p class="meta challenge-hint" id="challenge-hint">One question. Choose an answer to see the source.</p>
       </div>
-      <button type="button" class="btn" id="discover-btn" data-targets='{json.dumps(discover["targets"])}'>Show me something new</button>
-      <p id="discover-result" class="discover-result" role="status" aria-live="polite"></p>
+      <div>
+        <div class="choices" role="group" aria-labelledby="challenge-title" aria-describedby="challenge-hint">{choices}</div>
+        <p id="challenge-status" class="challenge-status" role="status" aria-live="polite"></p>
+        <div id="challenge-reveal" class="challenge-reveal" tabindex="-1" hidden>
+          <p id="challenge-explanation"></p>
+          <p class="meta" id="challenge-source"></p>
+          <a class="go" href="articles/{esc(ch["essay_id"])}.html">Read the essay behind the answer</a>
+        </div>
+        <noscript><p class="meta">The answer and its sources are in <a href="articles/{esc(ch["essay_id"])}.html">the supporting essay</a>.</p></noscript>
+        <script type="application/json" id="challenge-data">{ch_data}</script>
+      </div>
     </div>
   </section>
 
   <section class="section" id="traditions" aria-labelledby="traditions-title">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="traditions-title">Five doorways</h2>
-        <p>Enter by tradition. Each pathway keeps method visible — plural cultures, not one template.</p>
+      <div class="sec-head"><h2 id="traditions-title">Five galleries</h2><a class="go" href="explore/index.html">How the galleries are arranged</a></div>
+      <ul class="galleries">{galleries}</ul>
+      <div class="discover" id="discover">
+        <p class="label" id="discover-title">Not sure where to begin?</p>
+        <button type="button" class="go" id="discover-btn" data-targets="{targets_json}">Show me something</button>
+        <p id="discover-result" class="discover-result" role="status" aria-live="polite"></p>
       </div>
-      <div class="tradition-index reveal">{trad_links}</div>
     </div>
   </section>
-
-  <section class="section" id="archive" aria-labelledby="archive-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="archive-title">From the archive</h2>
-        <p>Published essays with sources. Formal PM production sign-off is tracked separately in the editorial register.</p>
-      </div>
-      <ul class="feature-list">{''.join(feature_items)}</ul>
-      <p class="band-links"><a href="search.html">Search the index</a> · <a href="explore/index.html">All traditions</a></p>
-    </div>
-  </section>
-
-  <section class="section" id="continue" aria-labelledby="continue-home-title">
-    <div class="wrap continue-band">
-      <h2 id="continue-home-title">Continue in Mythos</h2>
-      <p>The Mythos app (in development) will extend this archive with bookmarks, quizzes, and cross-cultural comparison. Until launch, leave a note — we read every message. No fake subscribe success states.</p>
-      <p>
-        <a class="btn" href="mailto:support@struthersstudio.com?subject=Notify%20me%20about%20Mythos">Email for launch updates</a>
-        <a class="btn btn-ghost" href="support.html">Support</a>
-      </p>
-    </div>
-  </section>
+{self.invite(root)}
 </main>
 '''
-    html = page_shell(
-        "Mythos Learn — The living archive of world mythology",
-        "Today’s wonder, verified objects, and sourced essays across world mythology.",
-        "",
-        root,
-        "home",
-        body,
-        og_image=wonder["image"]["fallback"],
-        extra_scripts='<script src="js/challenge.js" defer></script><script src="js/discover.js" defer></script>',
-    )
-    write(PUBLIC / "index.html", html)
+        write(self.out / "index.html", self.shell(
+            title="Mythos Learn: world mythology, read from the sources",
+            description="A daily wonder, a museum object and sourced essays across Greek, Roman, Norse, Egyptian and Celtic traditions.",
+            path="", root=root, current="home", body=body, og_image=desk,
+            preload=self.preload(root, desk, lead_sizes, mobile=mob),
+        ))
 
+    # ---- essays ----------------------------------------------------------
+    def place_notes(self, blocks, notes):
+        """Attach each source to the first sentence that names it. Sources the text
+        never names are listed as further reading instead of receiving an invented marker."""
+        placed, order = {}, []
+        for idx, note in enumerate(notes):
+            first = re.split(r"[,(—]| – ", note)[0].strip()
+            segs = [s.strip() for s in note.split(",")[:2]]
+            cands = [first] + [re.split(r"\s*\(", s)[0].strip() for s in segs]
+            words = first.split()
+            cands += [w for w in (words[-1:] + words[:1]) if len(w) > 4 and w[0].isupper()]
+            cands = [c for c in dict.fromkeys(cands) if len(c) > 4 and not c.lower().startswith("note")]
+            for bi, b in enumerate(blocks):
+                if b.get("type") != "p":
+                    continue
+                hit = next((c for c in cands if c in b["text"]), None)
+                if not hit:
+                    continue
+                pos = b["text"].index(hit)
+                m = re.search(r"[.!?](?=\s|$)", b["text"][pos:])
+                end = pos + (m.end() if m else len(b["text"]) - pos)
+                placed[idx] = (bi, end)
+                order.append(idx)
+                break
+        order.sort(key=lambda i: placed[i])
+        number = {idx: n for n, idx in enumerate(order, start=1)}
+        inserts = {}
+        for idx in order:
+            bi, end = placed[idx]
+            inserts.setdefault(bi, []).append((end, number[idx]))
+        return number, inserts
 
-def build_explore(published):
-    root = "../"
-    # hub
-    links = "".join(
-        f'<a href="{slug}.html"><strong>{name}</strong><span>{blurb}</span></a>'
-        for slug, name, blurb, _ in TRADITIONS
-    )
-    body = f'''
+    def render_body(self, blocks, inserts):
+        out = []
+        for bi, b in enumerate(blocks):
+            text = b.get("text", "")
+            if b.get("type") == "p":
+                parts, last = [], 0
+                for end, n in sorted(inserts.get(bi, [])):
+                    parts.append(esc(text[last:end]))
+                    parts.append(f'<sup class="fn"><a href="#fn{n}" id="fnref{n}" aria-label="Note {n}">{n}</a></sup>')
+                    last = end
+                parts.append(esc(text[last:]))
+                out.append(f"<p>{''.join(parts)}</p>")
+            elif b.get("type") == "h2":
+                out.append(f"<h2>{esc(text)}</h2>")
+            elif b.get("type") == "pull":
+                out.append(f'<p class="pull">{esc(text)}</p>')
+        return "\n".join(out)
+
+    def build_essays(self):
+        root = "../"
+        for a in self.essays:
+            trad = TRAD_BY_NAME[a["tradition"]]
+            name = self.essay_hero(a)
+            notes = [f["text"] for f in a.get("footnotes") or []] or list(a.get("sources", []))
+            blocks = a.get("body", [])
+            number, inserts = self.place_notes(blocks, notes)
+            numbered = sorted(number, key=lambda i: number[i])
+            ol = "".join(
+                f'<li id="fn{number[i]}"><span>{esc(notes[i])}&nbsp;<a class="fn-back" href="#fnref{number[i]}" aria-label="Back to the text at note {number[i]}">&#8617;</a></span></li>'
+                for i in numbered
+            )
+            further = "".join(f"<li><span>{esc(n)}</span></li>" for i, n in enumerate(notes) if i not in number)
+            notes_html = (f"<ol>{ol}</ol>" if ol else "") + (
+                f'<h2 id="further-title" style="margin-top:var(--s-6)">Further sources</h2><ul>{further}</ul>' if further and ol else
+                (f"<ul>{further}</ul>" if further else "")
+            )
+            figure, preload, layout = "", "", "text"
+            if name:
+                m = self.manifest[name]
+                layout = "portrait" if m["height"] > m["width"] else "landscape"
+                sizes = "(min-width: 56rem) 38vw, 24rem" if layout == "portrait" else "(min-width: 86rem) 86rem, 100vw"
+                caption = esc(a["hero"].get("caption", ""))
+                figure = f'''
+    <figure class="essay-figure">
+      {self.picture(root, name, sizes, eager=True)}
+      <figcaption class="cap">{caption} <span class="credit">{esc(self.credit_line(name))}</span></figcaption>
+    </figure>'''
+                preload = self.preload(root, name, sizes)
+            doors = "".join(self.door(root, r["to"], r["why"]) for r in self.rels if r["from"] == a["id"])
+            n_doors = doors.count('class="door ')
+            doors_html = f'''
+  <section class="doors connected" aria-labelledby="doors-title">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="doors-title">Connected discoveries</h2><p class="meta">{plural(n_doors, "door")} out of this story, and why each one opens</p></div>
+      <ul class="door-list">{doors}</ul>
+    </div>
+  </section>''' if n_doors else ""
+            body = f'''
 <main id="main">
-  <header class="article-hero wrap">
-    <p class="meta">Exploration</p>
-    <h1>Traditions</h1>
-    <p class="dek">Choose a doorway. Method stays visible: plural archives, not one collapsed pantheon.</p>
-  </header>
-  <div class="wrap" style="padding-bottom:4rem"><div class="tradition-index">{links}</div></div>
-</main>'''
-    write(
-        PUBLIC / "explore" / "index.html",
-        page_shell("Traditions — Mythos Learn", "Explore mythology by tradition.", "explore/", root, "explore", body),
-    )
-    notes = {
-        "Greek": "Greek material here begins with literary and civic traditions. Local cults varied; we cite specific texts.",
-        "Roman": "Roman essays emphasise ritual institutions and literary framing while flagging legendary early history as tradition.",
-        "Norse": "Sources are medieval Icelandic — invaluable and mediated. We distinguish poetry, Snorri, and modern reception.",
-        "Egyptian": "Egyptian religion spans millennia. Essays stay tethered to named objects and text traditions.",
-        "Celtic": "“Celtic” names a family of cultures. Object essays and Irish literary essays stay methodologically distinct.",
-    }
-    for slug, name, blurb, img in TRADITIONS:
-        pubs = [a for a in published if a["tradition"] == name]
-        items = []
-        for a in pubs:
-            hero = a.get("hero") or {}
-            src = (hero.get("src") or "").replace("../", "../")
-            items.append(f'''
-        <li>
-          <a href="../articles/{a["id"]}.html">
-            <img src="{src}" alt="" width="200" height="200" loading="lazy">
-            <div>
-              <div class="meta">{escape(a["kind"])}</div>
-              <h3>{escape(a["title"])}</h3>
-              <p>{escape(a["summary"])}</p>
-            </div>
-            <span class="arrow">Read</span>
-          </a>
-        </li>''')
+  <div class="progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+  <article class="essay essay--{layout}">
+    <header class="essay-head wrap">
+      <div class="essay-title">
+        <p class="label"><a href="{root}explore/{trad["slug"]}.html">{trad["name"]}</a> · Essay · {a.get("reading_minutes", 3)} min read</p>
+        <h1>{esc(a["title"])}</h1>
+        <p class="lede">{esc(a["dek"])}</p>
+      </div>{figure}
+    </header>
+    <div class="prose">
+      {self.render_body(blocks, inserts)}
+    </div>
+    <section class="notes sources" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">Sources</h2>
+      {notes_html}
+      <p class="meta">Spotted an error? <a href="{root}support.html">Tell us</a> and we will check it against the source.</p>
+    </section>
+  </article>
+{doors_html}
+{self.invite(root, slim=True)}
+</main>
+'''
+            write(self.out / "articles" / f"{a['id']}.html", self.shell(
+                title=f"{a['title']} | Mythos Learn", description=a.get("summary") or a["dek"],
+                path=f"articles/{a['id']}.html", root=root, current="essays", body=body,
+                og_image=name, og_type="article", preload=preload, tradition=trad["slug"],
+            ))
+
+        groups = ""
+        for t in TRADITIONS:
+            pubs = [a for a in self.essays if a["tradition"] == t["name"]]
+            if not pubs:
+                continue
+            groups += f'''
+  <section class="group wrap" data-tradition="{t["slug"]}" aria-labelledby="g-{t["slug"]}">
+    <div class="sec-head"><h2 id="g-{t["slug"]}"><em>{t["name"]}</em></h2><a class="go" href="{root}explore/{t["slug"]}.html">The {t["name"]} gallery</a></div>
+    <ul class="entry-list">{"".join(self.entry(root, a, show_tradition=False) for a in pubs)}</ul>
+  </section>'''
         body = f'''
 <main id="main">
-  <header class="tradition-hero wrap">
-    <div>
-      <p class="kicker">Tradition</p>
-      <h1>{escape(name)}</h1>
-      <p class="dek">{escape(blurb)}</p>
-    </div>
-    <figure>
-      <picture>
-        <source type="image/webp" srcset="../assets/images/{img}.webp">
-        <img src="../assets/images/{img}.jpg" alt="" width="1200" height="960" loading="eager">
-      </picture>
-    </figure>
+  <header class="page-head wrap">
+    <p class="label">The archive</p>
+    <h1>Essays</h1>
+    <p class="lede">{plural(len(self.essays), "short essay")}, each tied to named texts or objects and each with its sources listed.</p>
   </header>
-  <div class="wrap"><div class="note-panel"><p>{escape(notes[name])}</p></div></div>
-  <section class="section"><div class="wrap">
-    <div class="section-head"><h2>Published essays</h2><p>{len(pubs)} pieces in this pathway.</p></div>
-    <ul class="feature-list">{''.join(items)}</ul>
-  </div></section>
-</main>'''
-        write(
-            PUBLIC / "explore" / f"{slug}.html",
-            page_shell(f"{name} tradition — Mythos Learn", blurb, f"explore/{slug}.html", root, "explore", body, og_image=f"assets/images/{img}.jpg"),
-        )
-
-
-def build_search():
-    body = '''
-<main id="main" class="search-panel wrap">
-  <h1>Search the archive</h1>
-  <p class="dek">Find essays, figures, symbols, and artifacts. Unapproved drafts are excluded.</p>
-  <form class="search-box" role="search" action="#" onsubmit="return false">
-    <label for="q">Query</label>
-    <input id="q" name="q" type="search" placeholder="e.g. olive, Maat, Yggdrasil, torc" autocomplete="off" spellcheck="false">
-    <div class="search-filters">
-      <label>Tradition
-        <select id="filter-tradition" aria-label="Filter by tradition">
-          <option value="">All traditions</option>
-          <option>Greek</option><option>Roman</option><option>Norse</option><option>Egyptian</option><option>Celtic</option>
-        </select>
-      </label>
-      <label>Type
-        <select id="filter-kind" aria-label="Filter by type">
-          <option value="">All types</option>
-          <option value="essay">Essay</option>
-          <option value="entity">Entity</option>
-          <option value="tradition">Tradition</option>
-        </select>
-      </label>
-    </div>
-  </form>
-  <div id="search-status" role="status" aria-live="polite">Loading index…</div>
-  <ul id="search-results"></ul>
+{groups}
 </main>
 '''
-    html = page_shell(
-        "Search — Mythos Learn",
-        "Search published Mythos Learn essays and entities.",
-        "search.html",
-        "",
-        "search",
-        body,
-        extra_scripts='<script src="js/search.js" defer></script>',
-    )
-    write(PUBLIC / "search.html", html)
+        write(self.out / "articles" / "index.html", self.shell(
+            title="Essays | Mythos Learn", description="Every published Mythos Learn essay, arranged by tradition.",
+            path="articles/", root=root, current="essays", body=body,
+        ))
 
+    # ---- records ---------------------------------------------------------
+    def build_entities(self):
+        root = "../"
+        for ent in self.entities:
+            trad = TRAD_BY_NAME[ent["tradition"]]
+            essays = "".join(self.entry(root, self.by_id[e]) for e in ent.get("related_essays", []) if e in self.by_id)
+            rows = [("Kind", ent["kind"].capitalize()), ("Tradition", f'<a href="{root}explore/{trad["slug"]}.html">{trad["name"]}</a>')]
+            if ent.get("aliases"):
+                rows.append(("Also known as", esc(", ".join(ent["aliases"]))))
+            for s in ent.get("sources", []):
+                rows.append(("Sources", esc(s)))
+            tomb = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows)
+            body = f'''
+<main id="main" class="record wrap">
+  <header class="page-head">
+    <p class="label">{ent["kind"].capitalize()} · <a href="{root}explore/{trad["slug"]}.html">{trad["name"]}</a></p>
+    <h1>{esc(ent["name"])}</h1>
+    <p class="lede">{esc(ent["summary"])}</p>
+  </header>
+  <dl class="tombstone">{tomb}</dl>
+  <section aria-labelledby="context-title">
+    <div class="sec-head"><h2 id="context-title">Read in context</h2><a class="go" href="{root}explore/{trad["slug"]}.html">The {trad["name"]} gallery</a></div>
+    <ul class="entry-list">{essays}</ul>
+  </section>
+</main>
+'''
+            write(self.out / "entities" / f"{ent['id']}.html", self.shell(
+                title=f"{ent['name']} | Mythos Learn", description=ent["summary"],
+                path=f"entities/{ent['id']}.html", root=root, current="explore", body=body, tradition=trad["slug"],
+            ))
 
-def build_legal():
-    pages = {
-        "privacy.html": ("Privacy Policy — Mythos", open(ROOT / "privacy.html").read()),
-        "terms.html": ("Terms of Use — Mythos", open(ROOT / "terms.html").read()),
-        "support.html": ("Support — Mythos", open(ROOT / "support.html").read()),
-        "delete-account.html": ("Delete Account — Mythos", open(ROOT / "delete-account.html").read()),
-    }
-    # Re-emit simplified from existing main content extraction is messy; copy updated shells via rewrite
-    # For maintainability, generate clean legal pages from snippets in editorial/legal.json if absent — use stripped content from current files
-    from html.parser import HTMLParser
+    # ---- galleries ---------------------------------------------------------
+    def tradition_counts(self, t):
+        pubs = [a for a in self.essays if a["tradition"] == t["name"]]
+        ents = [e for e in self.entities if e["tradition"] == t["name"]]
+        by_kind = {k: [e for e in ents if e["kind"] == k] for k in KIND_PLURAL}
+        return pubs, {k: v for k, v in by_kind.items() if v}
 
-    class MainExtractor(HTMLParser):
-        def __init__(self):
-            super().__init__()
-            self.in_main = False
-            self.parts = []
-        def handle_starttag(self, tag, attrs):
-            if tag == "main":
-                self.in_main = True
-            if self.in_main:
-                attr = "".join(f' {k}="{escape(v, quote=True)}"' if v is not None else f" {k}" for k, v in attrs)
-                self.parts.append(f"<{tag}{attr}>")
-        def handle_endtag(self, tag):
-            if self.in_main:
-                self.parts.append(f"</{tag}>")
-            if tag == "main":
-                self.in_main = False
-        def handle_data(self, data):
-            if self.in_main:
-                self.parts.append(escape(data) if False else data)
-        def handle_entityref(self, name):
-            if self.in_main:
-                self.parts.append(f"&{name};")
-        def handle_charref(self, name):
-            if self.in_main:
-                self.parts.append(f"&#{name};")
+    def build_explore(self):
+        root = "../"
+        halls = ""
+        for t in TRADITIONS:
+            pubs, kinds = self.tradition_counts(t)
+            if not pubs:
+                continue
+            bits = [plural(len(pubs), "story", "stories")] + [plural(len(v), k) for k, v in kinds.items()]
+            halls += f'''
+  <section class="hall wrap" data-tradition="{t["slug"]}" aria-labelledby="hall-{t["slug"]}">
+    <a class="hall-figure" href="{t["slug"]}.html" tabindex="-1" aria-hidden="true">{self.thumb(root, t["image"], "(min-width: 56rem) 45vw, 100vw")}</a>
+    <div>
+      <p class="label">Gallery</p>
+      <h2 id="hall-{t["slug"]}"><a href="{t["slug"]}.html">{t["name"]}</a></h2>
+      <p class="lede">{esc(t["blurb"])}</p>
+      <p>{esc(t["note"])}</p>
+      <p class="meta">{" · ".join(bits)}</p>
+      <a class="go" href="{t["slug"]}.html">Enter the {t["name"]} gallery</a>
+    </div>
+  </section>'''
+        body = f'''
+<main id="main">
+  <header class="page-head wrap">
+    <p class="label">Explore</p>
+    <h1>Traditions</h1>
+    <p class="lede">Five galleries, kept separate on purpose. Each tradition is read from its own sources, with its own cautions, before any comparison is drawn.</p>
+  </header>
+{halls}
+</main>
+'''
+        write(self.out / "explore" / "index.html", self.shell(
+            title="Traditions | Mythos Learn", description="Enter Greek, Roman, Norse, Egyptian and Celtic mythology by gallery.",
+            path="explore/", root=root, current="explore", body=body,
+        ))
 
-    for fname, (title, raw) in pages.items():
-        # Keep existing legal HTML but fix asset paths to work inside public/ by rewriting link hrefs for css already correct at root
-        # Simply copy legal files into public after lightly ensuring fonts css
-        text = raw
-        text = text.replace('href="css/tokens.css"', 'href="css/fonts.css">\n<link rel="stylesheet" href="css/tokens.css"')
-        # if fonts already duplicated skip - crude: only insert if missing
-        if "css/fonts.css" not in raw:
-            text = raw.replace(
-                '<link rel="stylesheet" href="css/tokens.css">',
-                '<link rel="stylesheet" href="css/fonts.css">\n<link rel="stylesheet" href="css/tokens.css">',
+        for t in TRADITIONS:
+            pubs, kinds = self.tradition_counts(t)
+            if not pubs:
+                continue
+            anchors = f'<li><a href="#stories">Stories <small>{len(pubs)}</small></a></li>' + "".join(
+                f'<li><a href="#{k}">{KIND_PLURAL[k]} <small>{len(v)}</small></a></li>' for k, v in kinds.items()
             )
-        # update header brand lockup lightly not required
-        write(PUBLIC / fname, text)
+            records = ""
+            if kinds:
+                doors = ""
+                for k, v in kinds.items():
+                    for i, e in enumerate(v):
+                        d = self.door(root, e["id"], e["summary"])
+                        doors += d.replace('<li class="door', f'<li id="{k}" class="door', 1) if i == 0 else d
+                names = [KIND_PLURAL[k].lower() for k in kinds]
+                heading = (", ".join(names[:-1]) + " and " + names[-1]) if len(names) > 1 else names[0]
+                records = f'''
+  <section class="group wrap" id="records" aria-labelledby="h-records">
+    <div class="sec-head"><h2 id="h-records">{heading.capitalize()}</h2><p class="meta">Short records with aliases and sources</p></div>
+    <ul class="door-list door-list--records">{doors}</ul>
+  </section>'''
+            others = "".join(
+                f'<li data-tradition="{o["slug"]}"><a href="{o["slug"]}.html">{o["name"]}</a></li>'
+                for o in TRADITIONS if o["slug"] != t["slug"] and any(a["tradition"] == o["name"] for a in self.essays)
+            )
+            sizes = "(min-width: 56rem) 46vw, 100vw"
+            body = f'''
+<main id="main">
+  <header class="gallery-head wrap">
+    <div>
+      <p class="label">Gallery</p>
+      <h1>{t["name"]}</h1>
+      <p class="lede">{esc(t["blurb"])}</p>
+      <p class="gallery-note">{esc(t["note"])}</p>
+      <ul class="anchors" aria-label="In this gallery">{anchors}</ul>
+    </div>
+    <figure class="gallery-figure">
+      {self.picture(root, t["image"], sizes, eager=True)}
+      <figcaption class="cap"><span class="credit">{esc(self.credit_line(t["image"]))}</span></figcaption>
+    </figure>
+  </header>
+  <section class="group wrap" id="stories" aria-labelledby="h-stories">
+    <div class="sec-head"><h2 id="h-stories">Stories</h2><p class="meta">{plural(len(pubs), "essay")}</p></div>
+    <ul class="entry-list">{"".join(self.entry(root, a, "7rem", show_tradition=False) for a in pubs)}</ul>
+  </section>
+{records}
+  <section class="group wrap" aria-labelledby="h-else">
+    <div class="sec-head"><h2 id="h-else">The other galleries</h2></div>
+    <ul class="elsewhere">{others}</ul>
+  </section>
+</main>
+'''
+            write(self.out / "explore" / f"{t['slug']}.html", self.shell(
+                title=f"{t['name']} gallery | Mythos Learn", description=t["blurb"],
+                path=f"explore/{t['slug']}.html", root=root, current="explore", body=body,
+                og_image=t["image"], preload=self.preload(root, t["image"], sizes), tradition=t["slug"],
+            ))
 
-
-def build_catalog(published, entities):
-    items = []
-    for a in published:
-        items.append(
-            {
-                "id": a["id"],
-                "title": a["title"],
-                "tradition": a["tradition"],
-                "kind": "essay",
-                "summary": a.get("summary"),
-                "tags": a.get("tags", []),
-                "aliases": a.get("aliases", []),
-                "status": "published",
-                "url": f"articles/{a['id']}.html",
-            }
+    # ---- search ----------------------------------------------------------
+    def build_search(self):
+        root = ""
+        trads = "".join(
+            f'<label><input type="radio" name="tradition" value="{t["name"]}">{t["name"]}</label>'
+            for t in TRADITIONS if any(a["tradition"] == t["name"] for a in self.essays)
         )
-    for e in entities:
-        items.append(
-            {
-                "id": e["id"],
-                "title": e["name"],
-                "tradition": e["tradition"],
-                "kind": "entity",
-                "summary": e["summary"],
-                "tags": [e["kind"], e["tradition"]],
-                "aliases": e.get("aliases", []),
-                "status": "published",
-                "url": f"entities/{e['id']}.html",
-            }
+        present = {e["kind"] for e in self.entities}
+        kinds = '<label><input type="radio" name="kind" value="essay">Essays</label>' + "".join(
+            f'<label><input type="radio" name="kind" value="{k}">{v}</label>' for k, v in KIND_PLURAL.items() if k in present
+        ) + '<label><input type="radio" name="kind" value="tradition">Galleries</label>'
+        suggest = "".join(
+            f'<li><a href="articles/{t["essay_id"]}.html"><span>{esc(t["teaser"])}</span><span class="label">{esc(self.by_id[t["essay_id"]]["tradition"])}</span></a></li>'
+            for t in self.daily["discover"]["targets"] if t["essay_id"] in self.by_id
         )
-    for slug, name, blurb, _ in TRADITIONS:
-        items.append(
-            {
-                "id": f"tradition-{slug}",
-                "title": f"{name} tradition",
-                "tradition": name,
-                "kind": "tradition",
-                "summary": blurb,
-                "tags": [name, "tradition"],
-                "aliases": [name],
-                "status": "published",
-                "url": f"explore/{slug}.html",
-            }
-        )
-    write(PUBLIC / "content" / "catalog.json", json.dumps({"generated": TODAY, "items": items}, indent=2))
+        body = f'''
+<main id="main" class="search wrap">
+  <h1 class="sr-only">Search the archive</h1>
+  <form class="search-form" role="search" action="search.html" method="get">
+    <label class="label" for="q">Search the archive</label>
+    <div class="search-field">
+      <input id="q" name="q" type="search" placeholder="olive, Maat, threshold" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+      <button type="button" class="search-clear" id="search-clear" hidden>Clear</button>
+    </div>
+    <fieldset class="filters"><legend class="label">Tradition</legend><label><input type="radio" name="tradition" value="" checked>All</label>{trads}</fieldset>
+    <fieldset class="filters"><legend class="label">Type</legend><label><input type="radio" name="kind" value="" checked>All</label>{kinds}</fieldset>
+  </form>
+  <div class="search-status meta"><p id="search-status" role="status" aria-live="polite" style="margin:0"></p><button type="button" id="search-reset" hidden>Reset filters</button></div>
+  <ol id="search-results" class="entry-list" style="list-style:none"></ol>
+  <section class="search-suggest" id="search-suggest" aria-labelledby="suggest-title">
+    <h2 id="suggest-title">Or start with one of these</h2>
+    <ul class="suggest-list">{suggest}</ul>
+    <p class="meta" style="margin-top:var(--s-4)">Chosen by the editors, not ranked by popularity. <a href="articles/index.html">See every essay</a> or <a href="explore/index.html">enter by tradition</a>.</p>
+  </section>
+  <noscript><p>Search needs JavaScript. You can still <a href="articles/index.html">browse every essay</a> or <a href="explore/index.html">enter by tradition</a>.</p></noscript>
+</main>
+'''
+        write(self.out / "search.html", self.shell(
+            title="Search | Mythos Learn", description="Search Mythos Learn essays, figures, symbols, artifacts and places.",
+            path="search.html", root=root, current="search", body=body,
+        ))
 
+    # ---- legal, 404 ------------------------------------------------------
+    def build_legal(self):
+        for name in LEGAL:
+            raw = (TEMPLATES / "legal" / f"{name}.html").read_text()
+            title = re.search(r"<!-- title: (.*?) -->", raw).group(1)
+            desc = re.search(r"<!-- description: (.*?) -->", raw).group(1)
+            inner = re.sub(r"<!--.*?-->\n?", "", raw)
+            body = f'\n<main id="main" class="legal">\n{inner}</main>\n'
+            write(self.out / f"{name}.html", self.shell(
+                title=title, description=desc, path=f"{name}.html", root="", current="", body=body,
+            ))
+        body = '''
+<main id="main" class="wrap notfound">
+  <header class="page-head">
+    <p class="label">Page not found</p>
+    <h1>Nothing is shelved here</h1>
+    <p class="lede">The address may have changed, or the page may not be published. The archive itself is intact.</p>
+  </header>
+  <p class="invite-actions"><a class="go" href="/index.html">Today’s Wonder</a><a class="go" href="/articles/index.html">All essays</a><a class="go" href="/search.html">Search</a></p>
+</main>
+'''
+        html = self.shell(title="Page not found | Mythos Learn", description="This page could not be found.",
+                          path="404.html", root="/", current="", body=body, index=False)
+        write(self.out / "404.html", html)
 
-def build_robots_sitemap(published):
-    write(
-        PUBLIC / "robots.txt",
-        "User-agent: *\nAllow: /\n\nSitemap: https://mythoslearn.com/sitemap.xml\n",
-    )
-    urls = ["", "explore/", "search.html", "privacy.html", "terms.html", "support.html", "delete-account.html"]
-    urls += [f"explore/{s}.html" for s, *_ in TRADITIONS]
-    urls += [f"articles/{a['id']}.html" for a in published]
-    urls += [f"entities/{e}.html" for e in [
-        "entity-athena","entity-maat","entity-janus","entity-yggdrasil","entity-gundestrup","entity-eleusis"
-    ]]
-    lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for u in urls:
-        loc = f"https://mythoslearn.com/{u}" if u else "https://mythoslearn.com/"
-        lines += ["  <url>", f"    <loc>{loc}</loc>", f"    <lastmod>{TODAY}</lastmod>", "  </url>"]
-    lines.append("</urlset>")
-    write(PUBLIC / "sitemap.xml", "\n".join(lines) + "\n")
+    # ---- data files ------------------------------------------------------
+    def build_catalog(self):
+        items = []
+        for a in self.essays:
+            name = self.essay_hero(a)
+            items.append({
+                "id": a["id"], "title": a["title"], "tradition": a["tradition"], "kind": "essay", "label": "Essay",
+                "summary": a.get("summary"), "tags": a.get("tags", []), "aliases": a.get("aliases", []),
+                "minutes": a.get("reading_minutes", 3), "status": "published", "url": f"articles/{a['id']}.html",
+                "thumb": f"assets/img/{name}-{self.manifest[name]['widths'][0]}.webp" if name else None,
+            })
+        for e in self.entities:
+            items.append({
+                "id": e["id"], "title": e["name"], "tradition": e["tradition"], "kind": e["kind"],
+                "label": e["kind"].capitalize(), "summary": e["summary"], "tags": [e["kind"], e["tradition"]],
+                "aliases": e.get("aliases", []), "status": "published", "url": f"entities/{e['id']}.html", "thumb": None,
+            })
+        for t in TRADITIONS:
+            if not any(a["tradition"] == t["name"] for a in self.essays):
+                continue
+            items.append({
+                "id": f"tradition-{t['slug']}", "title": f"The {t['name']} gallery", "tradition": t["name"],
+                "kind": "tradition", "label": "Gallery", "summary": t["blurb"], "tags": [t["name"], "tradition", "gallery"],
+                "aliases": [t["name"]], "status": "published", "url": f"explore/{t['slug']}.html",
+                "thumb": f"assets/img/{t['image']}-{self.manifest[t['image']]['widths'][0]}.webp",
+            })
+        write(self.out / "content" / "catalog.json", json.dumps({"generated": TODAY, "items": items}, ensure_ascii=False))
 
+    def build_robots_sitemap(self):
+        if self.preview:
+            write(self.out / "robots.txt", "# Editorial preview: not for indexing\nUser-agent: *\nDisallow: /\n")
+        else:
+            write(self.out / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
+        urls = ["", "explore/", "articles/", "search.html"] + [f"{n}.html" for n in LEGAL]
+        urls += [f"explore/{t['slug']}.html" for t in TRADITIONS if any(a["tradition"] == t["name"] for a in self.essays)]
+        urls += [f"articles/{a['id']}.html" for a in self.essays]
+        urls += [f"entities/{e['id']}.html" for e in self.entities]
+        lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+        for u in urls:
+            lines += ["  <url>", f"    <loc>{SITE}{u}</loc>", f"    <lastmod>{TODAY}</lastmod>", "  </url>"]
+        lines.append("</urlset>")
+        write(self.out / "sitemap.xml", "\n".join(lines) + "\n")
 
-def scrub_legacy_public_leaks():
-    """Remove draft HTML and source leaks from repo root web paths."""
-    drafts = ROOT / "articles" / "drafts"
-    if drafts.exists():
-        shutil.rmtree(drafts)
-        print("removed articles/drafts from repo root")
-    # Replace root content/catalog with pointer note? keep catalog generation only in public
-    leak = ROOT / "content" / "articles.json"
-    if leak.exists():
-        leak.unlink()
-        print("removed web-accessible content/articles.json (source now editorial/)")
+    # ---- static assets ---------------------------------------------------
+    def copy_static(self):
+        if self.out.exists():
+            shutil.rmtree(self.out)
+        self.out.mkdir(parents=True)
+        used = {self.daily["wonder"]["image"]["desktop"], self.daily["wonder"]["image"]["mobile"],
+                self.daily["object"]["image"], self.daily["object"]["detail"]}
+        used |= {t["image"] for t in TRADITIONS}
+        used |= {self.essay_hero(a) for a in self.essays if self.essay_hero(a)}
+        (self.out / "assets" / "img").mkdir(parents=True)
+        for name in sorted(used):
+            for f in (ROOT / "assets" / "img").glob(f"{name}-*"):
+                if re.fullmatch(re.escape(name) + r"-\d+\.(webp|jpg)", f.name):
+                    shutil.copy2(f, self.out / "assets" / "img" / f.name)
+        shutil.copytree(ROOT / "assets" / "fonts", self.out / "assets" / "fonts")
+        shutil.copytree(ROOT / "assets" / "images" / "brand", self.out / "assets" / "images" / "brand")
+        css = ""
+        for name in ("fonts.css", "tokens.css", "base.css", "components.css", "pages.css"):
+            css += (ROOT / "css" / name).read_text() + "\n"
+        css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+        css = re.sub(r"\s+", " ", css)
+        css = re.sub(r"\s*([{};,>])\s*", r"\1", css).replace(";}", "}").strip()
+        css = "/* Mythos Learn. Built from css/*.css by scripts/build_site.py. Fonts: SIL OFL 1.1 (see assets/fonts). */\n" + css
+        write(self.out / "css" / "mythos.css", css)
+        js = (ROOT / "js" / "site.js").read_text()
+        write(self.out / "js" / "site.js", js)
+        self.assets_v = hashlib.sha1((css + js).encode()).hexdigest()[:8]
+
+    def safety(self):
+        text_leaks = []
+        if (self.out / "editorial").exists():
+            raise BuildError("editorial/ must not be copied into the artifact")
+        if list(self.out.rglob("drafts")):
+            raise BuildError("drafts leaked into the artifact")
+        draft_ids = [a["id"] for a in load(ED / "articles.json")["items"] if a["status"] != "published"]
+        banned = draft_ids if (self.preview or self.assume_approved) else draft_ids + self.awaiting
+        for p in self.out.rglob("*"):
+            if p.suffix in (".html", ".json", ".xml") and p.is_file():
+                body = p.read_text()
+                text_leaks += [f"{p.relative_to(self.out)}: {b}" for b in banned if b in body]
+        if text_leaks:
+            raise BuildError("unapproved content referenced in the artifact:\n" + "\n".join(text_leaks))
+
+    def build(self):
+        self.gate()
+        self.copy_static()
+        self.build_home()
+        self.build_essays()
+        self.build_entities()
+        self.build_explore()
+        self.build_search()
+        self.build_legal()
+        self.build_catalog()
+        self.build_robots_sitemap()
+        self.safety()
+        kind = "preview (noindex, awaiting PM sign-off)" if self.preview else "RELEASE"
+        print(f"build ok · {kind} · essays={len(self.essays)} · records={len(self.entities)} · awaiting sign-off={len(self.awaiting)}")
+        print(f"artifact: {self.out}")
 
 
 def main():
-    articles = load_json(ED / "articles.json")
-    entities = load_json(ED / "entities.json")
-    relationships = load_json(ED / "relationships.json")
-    daily = load_json(ED / "daily.json")
-    validate(articles, entities, relationships, daily)
-
-    published = [a for a in articles["items"] if a["status"] == "published"]
-    by_id = {a["id"]: a for a in articles["items"]}
-    pub_by_id = {a["id"]: a for a in published}
-    entities_by_id = {e["id"]: e for e in entities["entities"]}
-
-    copy_static()
-    build_home(daily, published)
-    build_articles(published, by_id, relationships["relationships"], entities_by_id)
-    build_entities(entities["entities"], pub_by_id)
-    build_explore(published)
-    build_search()
-    build_legal()
-    build_catalog(published, entities["entities"])
-    build_robots_sitemap(published)
-    scrub_legacy_public_leaks()
-
-    # Safety assertions on public tree
-    pub_drafts = list(PUBLIC.rglob("drafts/**"))
-    if pub_drafts:
-        raise BuildError(f"drafts leaked into public: {pub_drafts}")
-    if (PUBLIC / "editorial").exists():
-        raise BuildError("editorial/ must not be copied into public/")
-    if any("draft" in p.name for p in (PUBLIC / "content").glob("*.json")):
-        # catalog should not include draft status items
-        cat = json.loads((PUBLIC / "content" / "catalog.json").read_text())
-        if any(i.get("status") == "draft" for i in cat["items"]):
-            raise BuildError("catalog contains drafts")
-
-    print(f"build ok · public published essays={len(published)} · entities={len(entities['entities'])}")
-    print(f"artifact: {PUBLIC}")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--release", action="store_true", help="build the production artifact (approved content only)")
+    ap.add_argument("--out", help="output directory (default: preview/ or public/)")
+    ap.add_argument("--assume-approved", action="store_true",
+                    help="TEST ONLY: exercise the release pipeline as if every published essay were approved; refuses to write to public/")
+    args = ap.parse_args()
+    out = pathlib.Path(args.out).resolve() if args.out else ROOT / ("public" if args.release else "preview")
+    if args.assume_approved and (not args.release or out == ROOT / "public"):
+        raise BuildError("--assume-approved requires --release and an --out directory other than public/")
+    if ROOT in out.parents and out.name in {"editorial", "content", "css", "js", "assets", "scripts", "templates", "docs", "media"}:
+        raise BuildError(f"refusing to build into source directory {out}")
+    Site(out, preview=not args.release, assume_approved=args.assume_approved).build()
 
 
 if __name__ == "__main__":
     try:
         main()
     except BuildError as e:
-        print("BUILD FAILED:\n", e, file=sys.stderr)
+        print("BUILD FAILED:\n" + str(e), file=sys.stderr)
         sys.exit(1)

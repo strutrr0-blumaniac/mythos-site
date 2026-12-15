@@ -1,0 +1,96 @@
+{
+  "label": "after-m003",
+  "base": "http://127.0.0.1:8765",
+  "runs": 3,
+  "conditions": "Lighthouse mobile preset, simulated throttling (150 ms RTT, 1.6 Mbps, 4x CPU), headless Chromium, localhost, no compression (python http.server)",
+  "pages": {
+    "home": {
+      "median": {
+        "perf": 100,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 69,
+        "lcp": 1802,
+        "fcp": 1066,
+        "cls": 0.003,
+        "tbt": 0,
+        "si": 1066,
+        "bytes": 337112,
+        "requests": 11,
+        "fontBytes": 123220,
+        "imageBytes": 134257
+      },
+      "lcpRuns": [
+        1801,
+        1802,
+        1802
+      ]
+    },
+    "essay": {
+      "median": {
+        "perf": 100,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 69,
+        "lcp": 1426,
+        "fcp": 901,
+        "cls": 0.032,
+        "tbt": 0,
+        "si": 901,
+        "bytes": 275509,
+        "requests": 11,
+        "fontBytes": 123220,
+        "imageBytes": 79079
+      },
+      "lcpRuns": [
+        1877,
+        1426,
+        1426
+      ]
+    },
+    "gallery": {
+      "median": {
+        "perf": 100,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 69,
+        "lcp": 1576,
+        "fcp": 901,
+        "cls": 0.02,
+        "tbt": 0,
+        "si": 901,
+        "bytes": 284370,
+        "requests": 11,
+        "fontBytes": 123220,
+        "imageBytes": 90493
+      },
+      "lcpRuns": [
+        1576,
+        1576,
+        1952
+      ]
+    },
+    "search": {
+      "median": {
+        "perf": 100,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 66,
+        "lcp": 901,
+        "fcp": 901,
+        "cls": 0.014,
+        "tbt": 0,
+        "si": 901,
+        "bytes": 201977,
+        "requests": 9,
+        "fontBytes": 123220,
+        "imageBytes": 0
+      },
+      "lcpRuns": [
+        901,
+        901,
+        902
+      ]
+    }
+  }
+}

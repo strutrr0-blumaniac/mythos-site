@@ -1,20 +1,18 @@
-<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="wrap masthead">
-    <a class="brand" href="{{ root }}index.html"{{ brand_current }}>
-      <img src="{{ root }}assets/images/brand/logo.webp" width="64" height="64" alt="">
-      <div class="brand-lockup">
-        <div class="brand-mark">Mythos</div>
-        <div class="brand-sub">Learn · living archive</div>
-      </div>
-    </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav id="site-nav" class="primary-nav" aria-label="Primary">
-      <a href="{{ root }}explore/index.html"{{ cur_explore }}>Traditions</a>
-      <a href="{{ root }}search.html"{{ cur_search }}>Search</a>
-      <a href="{{ root }}index.html#archive"{{ cur_essays }}>Archive</a>
-      <a href="{{ root }}support.html"{{ cur_support }}>Support</a>
-      <a class="nav-cta" href="{{ root }}index.html#continue">Continue in Mythos</a>
-    </nav>
+  <div class="wrap">
+    <p class="strip label"><span>World mythology, read from the sources</span><span>A companion to the Mythos app</span></p>
+    <div class="masthead">
+      <a class="wordmark" href="{{ root }}index.html" aria-label="Mythos Learn, home"{{ cur_home }}>Mythos <em>Learn</em></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-text">Menu</span><i aria-hidden="true"></i></button>
+      <nav id="site-nav" class="nav" aria-label="Primary">
+        <ul>
+          <li><a href="{{ root }}explore/index.html"{{ cur_explore }}>Traditions</a></li>
+          <li><a href="{{ root }}articles/index.html"{{ cur_essays }}>Essays</a></li>
+          <li><a href="{{ root }}search.html"{{ cur_search }}>Search</a></li>
+          <li><a href="{{ root }}index.html#app"{{ cur_app }}>The app</a></li>
+        </ul>
+        <p class="nav-extra"><a href="{{ root }}support.html">Support</a><a href="{{ root }}privacy.html">Privacy</a><a href="{{ root }}terms.html">Terms</a></p>
+      </nav>
+    </div>
   </div>
 </header>
