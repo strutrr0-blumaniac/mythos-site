@@ -1,0 +1,205 @@
+{
+  "started": "2026-12-15T22:21:20.960Z",
+  "results": [
+    {
+      "page": "home",
+      "width": 375,
+      "status": 200,
+      "ms": 2345,
+      "file": "screenshots/home-375.png"
+    },
+    {
+      "page": "article",
+      "width": 375,
+      "status": 200,
+      "ms": 540,
+      "file": "screenshots/article-375.png"
+    },
+    {
+      "page": "explore",
+      "width": 375,
+      "status": 200,
+      "ms": 751,
+      "file": "screenshots/explore-375.png"
+    },
+    {
+      "page": "search",
+      "width": 375,
+      "status": 200,
+      "ms": 726,
+      "file": "screenshots/search-375.png"
+    },
+    {
+      "page": "home",
+      "width": 390,
+      "status": 200,
+      "ms": 2483,
+      "file": "screenshots/home-390.png"
+    },
+    {
+      "page": "article",
+      "width": 390,
+      "status": 200,
+      "ms": 693,
+      "file": "screenshots/article-390.png"
+    },
+    {
+      "page": "explore",
+      "width": 390,
+      "status": 200,
+      "ms": 661,
+      "file": "screenshots/explore-390.png"
+    },
+    {
+      "page": "search",
+      "width": 390,
+      "status": 200,
+      "ms": 708,
+      "file": "screenshots/search-390.png"
+    },
+    {
+      "page": "home",
+      "width": 768,
+      "status": 200,
+      "ms": 2335,
+      "file": "screenshots/home-768.png"
+    },
+    {
+      "page": "article",
+      "width": 768,
+      "status": 200,
+      "ms": 671,
+      "file": "screenshots/article-768.png"
+    },
+    {
+      "page": "explore",
+      "width": 768,
+      "status": 200,
+      "ms": 643,
+      "file": "screenshots/explore-768.png"
+    },
+    {
+      "page": "search",
+      "width": 768,
+      "status": 200,
+      "ms": 620,
+      "file": "screenshots/search-768.png"
+    },
+    {
+      "page": "home",
+      "width": 1440,
+      "status": 200,
+      "ms": 2211,
+      "file": "screenshots/home-1440.png"
+    },
+    {
+      "page": "article",
+      "width": 1440,
+      "status": 200,
+      "ms": 608,
+      "file": "screenshots/article-1440.png"
+    },
+    {
+      "page": "explore",
+      "width": 1440,
+      "status": 200,
+      "ms": 623,
+      "file": "screenshots/explore-1440.png"
+    },
+    {
+      "page": "search",
+      "width": 1440,
+      "status": 200,
+      "ms": 638,
+      "file": "screenshots/search-1440.png"
+    },
+    {
+      "page": "home",
+      "width": 1920,
+      "status": 200,
+      "ms": 2329,
+      "file": "screenshots/home-1920.png"
+    },
+    {
+      "page": "article",
+      "width": 1920,
+      "status": 200,
+      "ms": 676,
+      "file": "screenshots/article-1920.png"
+    },
+    {
+      "page": "explore",
+      "width": 1920,
+      "status": 200,
+      "ms": 616,
+      "file": "screenshots/explore-1920.png"
+    },
+    {
+      "page": "search",
+      "width": 1920,
+      "status": 200,
+      "ms": 689,
+      "file": "screenshots/search-1920.png"
+    }
+  ],
+  "a11y": [
+    {
+      "skipLink": 1,
+      "h1": 1,
+      "main": 1,
+      "imagesMissingAltAttr": 0
+    }
+  ],
+  "perf": [
+    {
+      "page": "home",
+      "domContentLoaded": 484,
+      "loadEvent": 1769,
+      "transferTotalApprox": 149152,
+      "largest": [
+        {
+          "name": "heroes/athena-khm.webp",
+          "transferSize": 59362
+        },
+        {
+          "name": "thumbs/yggdrasil-heine.webp",
+          "transferSize": 19284
+        },
+        {
+          "name": "thumbs/gundestrup-cernunnos.webp",
+          "transferSize": 14550
+        },
+        {
+          "name": "brand/logo.webp",
+          "transferSize": 13764
+        },
+        {
+          "name": "css/site.css",
+          "transferSize": 11594
+        },
+        {
+          "name": "thumbs/weighing-heart.webp",
+          "transferSize": 10284
+        },
+        {
+          "name": "thumbs/janus-vatican.webp",
+          "transferSize": 7552
+        },
+        {
+          "name": "thumbs/parthenon-east.webp",
+          "transferSize": 6030
+        }
+      ]
+    }
+  ],
+  "search": {
+    "query": "olive",
+    "statusText": "1 match for “olive”.",
+    "resultCount": 1
+  },
+  "mobileNav": {
+    "toggleVisible": true,
+    "navOpen": true,
+    "links": 5
+  }
+}

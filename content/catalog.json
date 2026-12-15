@@ -1,0 +1,317 @@
+{
+  "generated": "2026-12-16",
+  "items": [
+    {
+      "id": "athena-and-the-olive",
+      "title": "Athena and the olive",
+      "tradition": "Greek",
+      "kind": "essay",
+      "summary": "Herodotus and later mythographers preserve the contest between Athena and Poseidon for Athens, decided by the gift of the olive.",
+      "tags": [
+        "Athena",
+        "Poseidon",
+        "Athens",
+        "olive",
+        "patronage",
+        "Herodotus"
+      ],
+      "status": "published",
+      "url": "articles/athena-and-the-olive.html"
+    },
+    {
+      "id": "persephone-and-the-return",
+      "title": "Persephone and the return",
+      "tradition": "Greek",
+      "kind": "essay",
+      "summary": "Reading the Homeric Hymn to Demeter for abduction, mourning, and the compromise that brings Persephone back for part of the year.",
+      "tags": [
+        "Persephone",
+        "Demeter",
+        "Eleusis",
+        "Homeric Hymn",
+        "underworld"
+      ],
+      "status": "published",
+      "url": "articles/persephone-and-the-return.html"
+    },
+    {
+      "id": "janus-of-thresholds",
+      "title": "Janus of thresholds",
+      "tradition": "Roman",
+      "kind": "essay",
+      "summary": "Ovid\u2019s Fasti and Roman cult practice cast Janus as guardian of doorways, time\u2019s openings, and the gates of war.",
+      "tags": [
+        "Janus",
+        "Rome",
+        "Ovid",
+        "Fasti",
+        "thresholds",
+        "war"
+      ],
+      "status": "published",
+      "url": "articles/janus-of-thresholds.html"
+    },
+    {
+      "id": "vesta-and-the-hearth",
+      "title": "Vesta and the hearth",
+      "tradition": "Roman",
+      "kind": "essay",
+      "summary": "Vesta\u2019s cult centered on the sacred fire and the Vestals\u2019 disciplined service to Rome\u2019s communal hearth.",
+      "tags": [
+        "Vesta",
+        "Vestals",
+        "hearth",
+        "Rome",
+        "fire"
+      ],
+      "status": "published",
+      "url": "articles/vesta-and-the-hearth.html"
+    },
+    {
+      "id": "yggdrasil-the-binding-tree",
+      "title": "Yggdrasil, the binding tree",
+      "tradition": "Norse",
+      "kind": "essay",
+      "summary": "Snorri\u2019s Gylfaginning describes Yggdrasil\u2019s roots, wells, and inhabitants as a cosmos of interdependence.",
+      "tags": [
+        "Yggdrasil",
+        "Norse",
+        "Prose Edda",
+        "Snorri",
+        "cosmology"
+      ],
+      "status": "published",
+      "url": "articles/yggdrasil-the-binding-tree.html"
+    },
+    {
+      "id": "ragnarok-as-recounted",
+      "title": "Ragnar\u00f6k as recounted",
+      "tradition": "Norse",
+      "kind": "essay",
+      "summary": "A careful reading of Ragnar\u00f6k through V\u00f6lusp\u00e1 and the Prose Edda, distinguishing poem, prose, and modern fantasy.",
+      "tags": [
+        "Ragnar\u00f6k",
+        "V\u00f6lusp\u00e1",
+        "Norse",
+        "eschatology"
+      ],
+      "status": "published",
+      "url": "articles/ragnarok-as-recounted.html"
+    },
+    {
+      "id": "weighing-of-the-heart",
+      "title": "The weighing of the heart",
+      "tradition": "Egyptian",
+      "kind": "essay",
+      "summary": "Papyrus of Ani and related spells stage judgment before Osiris as a balance of heart and truth.",
+      "tags": [
+        "Osiris",
+        "Maat",
+        "Book of the Dead",
+        "Ani",
+        "judgment"
+      ],
+      "status": "published",
+      "url": "articles/weighing-of-the-heart.html"
+    },
+    {
+      "id": "nefertari-before-the-gods",
+      "title": "Nefertari before the gods",
+      "tradition": "Egyptian",
+      "kind": "essay",
+      "summary": "Queen Nefertari\u2019s tomb paintings show a royal woman welcomed among deities in carefully composed ritual scenes.",
+      "tags": [
+        "Nefertari",
+        "Valley of the Queens",
+        "New Kingdom",
+        "painting"
+      ],
+      "status": "published",
+      "url": "articles/nefertari-before-the-gods.html"
+    },
+    {
+      "id": "horned-one-on-the-cauldron",
+      "title": "The horned one on the cauldron",
+      "tradition": "Celtic",
+      "kind": "essay",
+      "summary": "An archaeological reading of the Gundestrup \u2018Cernunnos-like\u2019 plate, separating image description from later naming.",
+      "tags": [
+        "Gundestrup",
+        "Cernunnos",
+        "Celtic",
+        "Iron Age",
+        "iconography"
+      ],
+      "status": "published",
+      "url": "articles/horned-one-on-the-cauldron.html"
+    },
+    {
+      "id": "thresholds-of-the-otherworld",
+      "title": "Thresholds of the Otherworld",
+      "tradition": "Celtic",
+      "kind": "essay",
+      "summary": "Using Immram and Echtra traditions to teach Otherworld thresholds without collapsing distinct Irish genres.",
+      "tags": [
+        "Otherworld",
+        "Immram",
+        "Echtra",
+        "Irish",
+        "Celtic"
+      ],
+      "status": "published",
+      "url": "articles/thresholds-of-the-otherworld.html"
+    },
+    {
+      "id": "newark-torc-and-power",
+      "title": "The Newark torc and power",
+      "tradition": "Celtic",
+      "kind": "essay",
+      "summary": "The Newark torc as a way into Iron Age craft, status, and the limits of what objects can say about myth.",
+      "tags": [
+        "torc",
+        "Iron Age",
+        "Newark",
+        "craft",
+        "status"
+      ],
+      "status": "published",
+      "url": "articles/newark-torc-and-power.html"
+    },
+    {
+      "id": "poseidon-of-the-shore",
+      "title": "Poseidon of the shore",
+      "tradition": "Greek",
+      "kind": "essay",
+      "summary": "Draft candidate on Poseidon\u2019s maritime and seismic domains; pending source pass.",
+      "tags": [
+        "Poseidon",
+        "sea",
+        "earthquake"
+      ],
+      "status": "draft",
+      "url": "articles/drafts/poseidon-of-the-shore.html"
+    },
+    {
+      "id": "aeneas-and-pietas",
+      "title": "Aeneas and pietas",
+      "tradition": "Roman",
+      "kind": "essay",
+      "summary": "Draft candidate on pietas in the Aeneid; pending line-cited revision.",
+      "tags": [
+        "Aeneas",
+        "Virgil",
+        "pietas"
+      ],
+      "status": "draft",
+      "url": "articles/drafts/aeneas-and-pietas.html"
+    },
+    {
+      "id": "freyja-and-desire",
+      "title": "Freyja and desire",
+      "tradition": "Norse",
+      "kind": "essay",
+      "summary": "Draft candidate; needs Poetic Edda citation grid and Frigg distinction checklist.",
+      "tags": [
+        "Freyja",
+        "Vanir"
+      ],
+      "status": "draft",
+      "url": "articles/drafts/freyja-and-desire.html"
+    },
+    {
+      "id": "hathor-of-joy-and-danger",
+      "title": "Hathor of joy and danger",
+      "tradition": "Egyptian",
+      "kind": "essay",
+      "summary": "Draft candidate on Hathor; pending primary text selection.",
+      "tags": [
+        "Hathor"
+      ],
+      "status": "draft",
+      "url": "articles/drafts/hathor-of-joy-and-danger.html"
+    },
+    {
+      "id": "brigid-of-fire-and-poetry",
+      "title": "Brigid of fire and poetry",
+      "tradition": "Celtic",
+      "kind": "essay",
+      "summary": "Draft candidate; cultural sensitivity and source separation incomplete.",
+      "tags": [
+        "Brigid",
+        "Imbolc"
+      ],
+      "status": "draft",
+      "url": "articles/drafts/brigid-of-fire-and-poetry.html"
+    },
+    {
+      "id": "tradition-greek",
+      "title": "Greek tradition",
+      "tradition": "Greek",
+      "kind": "tradition",
+      "summary": "Explore the Greek archive pathway on Mythos Learn.",
+      "tags": [
+        "Greek",
+        "tradition",
+        "explore"
+      ],
+      "status": "published",
+      "url": "explore/greek.html"
+    },
+    {
+      "id": "tradition-roman",
+      "title": "Roman tradition",
+      "tradition": "Roman",
+      "kind": "tradition",
+      "summary": "Explore the Roman archive pathway on Mythos Learn.",
+      "tags": [
+        "Roman",
+        "tradition",
+        "explore"
+      ],
+      "status": "published",
+      "url": "explore/roman.html"
+    },
+    {
+      "id": "tradition-norse",
+      "title": "Norse tradition",
+      "tradition": "Norse",
+      "kind": "tradition",
+      "summary": "Explore the Norse archive pathway on Mythos Learn.",
+      "tags": [
+        "Norse",
+        "tradition",
+        "explore"
+      ],
+      "status": "published",
+      "url": "explore/norse.html"
+    },
+    {
+      "id": "tradition-egyptian",
+      "title": "Egyptian tradition",
+      "tradition": "Egyptian",
+      "kind": "tradition",
+      "summary": "Explore the Egyptian archive pathway on Mythos Learn.",
+      "tags": [
+        "Egyptian",
+        "tradition",
+        "explore"
+      ],
+      "status": "published",
+      "url": "explore/egyptian.html"
+    },
+    {
+      "id": "tradition-celtic",
+      "title": "Celtic tradition",
+      "tradition": "Celtic",
+      "kind": "tradition",
+      "summary": "Explore the Celtic archive pathway on Mythos Learn.",
+      "tags": [
+        "Celtic",
+        "tradition",
+        "explore"
+      ],
+      "status": "published",
+      "url": "explore/celtic.html"
+    }
+  ]
+}
