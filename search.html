@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search — Mythos Learn</title>
+<meta name="description" content="Search essays and traditions in the Mythos Learn archive. Local index — no account required.">
+<link rel="canonical" href="https://mythoslearn.com/search.html">
+<meta property="og:title" content="Search — Mythos Learn">
+<meta property="og:description" content="Find essays and tradition pathways across the Mythos Learn archive.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mythoslearn.com/search.html">
+<link rel="icon" href="assets/images/brand/favicon-64.png" type="image/png">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/images/brand/logo.webp" width="64" height="64" alt="">
+      <div class="brand-mark">Mythos <span>Learn</span></div>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="primary-nav" aria-label="Primary">
+      <a href="explore/index.html">Traditions</a>
+      <a href="search.html" aria-current="page">Search</a>
+      <a href="index.html#essays">Essays</a>
+      <a href="support.html">Support</a>
+      <a class="nav-cta" href="index.html#notify">Get the app</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="search-panel wrap">
+  <h1>Search the archive</h1>
+  <p style="max-width:36rem;color:var(--ink-soft)">Type a god, tradition, object, or idea. Results run entirely in your browser from a static index.</p>
+  <div class="search-box">
+    <label for="q">Query</label>
+    <input id="q" name="q" type="search" placeholder="e.g. olive, Maat, Yggdrasil, torc" autocomplete="off" spellcheck="false">
+  </div>
+  <div id="search-status" role="status" aria-live="polite">Loading index…</div>
+  <ul id="search-results"></ul>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand">Mythos Learn</div>
+    <div class="footer-links">
+      <a href="explore/index.html">Traditions</a>
+      <a href="search.html">Search</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="support.html">Support</a>
+      <a href="delete-account.html">Delete account</a>
+    </div>
+    <p class="footer-note">© 2026 Mythos · Struthers Studios LLC</p>
+  </div>
+</footer>
+<script src="js/site.js" defer></script>
+<script src="js/search.js" defer></script>
+</body>
+</html>
