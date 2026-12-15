@@ -1,0 +1,89 @@
+{
+  "wonder": {
+    "question": "Why did Athens choose an olive over a sea-god\u2019s spring?",
+    "lede": "Civic myth turns a botanical gift into an argument about what a city should value \u2014 continuity over spectacle.",
+    "essay_id": "athena-and-the-olive",
+    "image": {
+      "src": "assets/images/heroes/athena-khm.webp",
+      "fallback": "assets/images/heroes/athena-khm.jpg",
+      "alt": "Bronze Athena crowning the Kunsthistorisches Museum, Vienna",
+      "credit": "Photo: Haefer \u00b7 CC BY-SA 4.0 \u00b7 Wikimedia Commons"
+    }
+  },
+  "object": {
+    "id": "papyrus-ani-weighing",
+    "title": "Papyrus of Ani \u2014 weighing of the heart",
+    "period": "New Kingdom, c. 1250 BCE (tradition of the Book of the Dead)",
+    "culture": "Ancient Egyptian",
+    "institution": "British Museum",
+    "explanation": "This sheet shows the deceased\u2019s heart weighed against the feather of Maat before Osiris. It is ritual literature made visible: ethics rendered as a balance, not a slogan.",
+    "canonical_source": "British Museum, Papyrus of Ani (Book of the Dead)",
+    "source_url": "https://www.britishmuseum.org/collection",
+    "image": {
+      "src": "assets/images/articles/weighing-heart-lg.webp",
+      "fallback": "assets/images/articles/weighing-heart-lg.jpg",
+      "alt": "Judgment scene from the Papyrus of Ani",
+      "credit": "Papyrus of Ani \u00b7 public domain \u00b7 British Museum / Wikimedia Commons",
+      "license": "Public domain"
+    },
+    "related": [
+      {
+        "id": "weighing-of-the-heart",
+        "kind": "essay",
+        "why": "Essay unpacks Maat, judgment, and how to teach this scene without flattening Egyptian religion."
+      },
+      {
+        "id": "entity-maat",
+        "kind": "entity",
+        "why": "Maat is the feather on the scale \u2014 truth as measurable order."
+      }
+    ]
+  },
+  "challenge": {
+    "id": "challenge-olive-2026-12",
+    "prompt": "In the contest for Athens, which gift did Athena offer according to the mythographic tradition summarized by Apollodorus?",
+    "choices": [
+      {
+        "id": "a",
+        "label": "A salt spring struck from the rock"
+      },
+      {
+        "id": "b",
+        "label": "An olive tree"
+      },
+      {
+        "id": "c",
+        "label": "A wooden horse"
+      },
+      {
+        "id": "d",
+        "label": "A golden fleece"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Pseudo-Apollodorus (Library 3.14.1) recounts Athena\u2019s olive against Poseidon\u2019s salt spring (or horse, in some variants). Herodotus (8.55) separately remembers the sacred olive\u2019s resilience after the Persian burning of the Acropolis.",
+    "source": "Pseudo-Apollodorus, Library 3.14.1; compare Herodotus, Histories 8.55.",
+    "essay_id": "athena-and-the-olive"
+  },
+  "discover": {
+    "label": "Discover something new",
+    "targets": [
+      {
+        "essay_id": "horned-one-on-the-cauldron",
+        "teaser": "An antlered figure on silver \u2014 name him carefully."
+      },
+      {
+        "essay_id": "janus-of-thresholds",
+        "teaser": "A god of doorways and the gates of war."
+      },
+      {
+        "essay_id": "yggdrasil-the-binding-tree",
+        "teaser": "A cosmos drawn as wood, wells, and messengers."
+      },
+      {
+        "essay_id": "thresholds-of-the-otherworld",
+        "teaser": "Irish crossings where time itself changes."
+      }
+    ]
+  }
+}

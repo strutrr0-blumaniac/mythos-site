@@ -1,0 +1,4 @@
+Source Serif 4 font family.
+Licensed under the SIL Open Font License, Version 1.1.
+See https://scripts.sil.org/OFL
+Source: Google Fonts / upstream foundry.

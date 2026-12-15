@@ -1,0 +1,80 @@
+{
+  "interactions": {
+    "challengeStatus": "Correct. Explanation follows.",
+    "revealVisible": true,
+    "discoverHtml": "<a href=\"articles/horned-one-on-the-cauldron.html\">An antlered figure on silver — name him carefully.</a>",
+    "searchEmpty": "No matches for “zzz-nope”. Try another spelling, tradition filter, or clear filters.",
+    "searchOlive": "1 match for “olive”.",
+    "searchFiltered": "1 match for “olive”.",
+    "skipOrFocus": "skip-link",
+    "relatedWhyCount": 3,
+    "footnotes": 3
+  },
+  "screenshots": [
+    "home-375.png",
+    "article-375.png",
+    "tradition-375.png",
+    "search-375.png",
+    "object-375.png",
+    "home-390.png",
+    "article-390.png",
+    "tradition-390.png",
+    "search-390.png",
+    "object-390.png",
+    "home-768.png",
+    "article-768.png",
+    "tradition-768.png",
+    "search-768.png",
+    "object-768.png",
+    "home-1440.png",
+    "article-1440.png",
+    "tradition-1440.png",
+    "search-1440.png",
+    "object-1440.png",
+    "home-1920.png",
+    "article-1920.png",
+    "tradition-1920.png",
+    "search-1920.png",
+    "object-1920.png"
+  ],
+  "axe": {
+    "home": {
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 2,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "passes": 23
+    },
+    "article": {
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 2,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "passes": 25
+    },
+    "search": {
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 2,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "passes": 27
+    }
+  },
+  "draftProtection": {
+    "draft": 404,
+    "editorial": 404,
+    "articlesJson": 404
+  }
+}

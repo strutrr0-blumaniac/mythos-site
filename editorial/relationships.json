@@ -1,0 +1,25 @@
+{
+  "relationships": [
+    {"from": "athena-and-the-olive", "to": "persephone-and-the-return", "why": "Both show how Greek communities used narrative to bind place, cult, and seasonal or civic order."},
+    {"from": "athena-and-the-olive", "to": "janus-of-thresholds", "why": "Civic patronage and Roman thresholds both turn architecture and gift into political theology."},
+    {"from": "athena-and-the-olive", "to": "entity-athena", "why": "The essay’s central figure; start here for aliases and related cult context."},
+    {"from": "persephone-and-the-return", "to": "weighing-of-the-heart", "why": "Two carefully different afterlife grammars — Greek hymn vs Egyptian judgment image."},
+    {"from": "persephone-and-the-return", "to": "entity-eleusis", "why": "The hymn looks toward Eleusis without revealing secret rites."},
+    {"from": "persephone-and-the-return", "to": "thresholds-of-the-otherworld", "why": "Crossings that change obligation and time — Greek return vs Irish Otherworld genres."},
+    {"from": "janus-of-thresholds", "to": "vesta-and-the-hearth", "why": "Roman religion as offices of care: gates and hearth as civic technologies."},
+    {"from": "janus-of-thresholds", "to": "entity-janus", "why": "Figure record for Janus and Fasti-facing aliases."},
+    {"from": "janus-of-thresholds", "to": "yggdrasil-the-binding-tree", "why": "Both map cosmos as structure — doors vs tree — rather than as a single battle scene."},
+    {"from": "vesta-and-the-hearth", "to": "weighing-of-the-heart", "why": "Continuity of sacred order made material: flame and feather."},
+    {"from": "yggdrasil-the-binding-tree", "to": "ragnarok-as-recounted", "why": "Eddic cosmology and eschatology belong together; tree before doom."},
+    {"from": "yggdrasil-the-binding-tree", "to": "entity-yggdrasil", "why": "Symbol record with poetic aliases."},
+    {"from": "ragnarok-as-recounted", "to": "horned-one-on-the-cauldron", "why": "A caution pair: literary prophecy vs archaeological image — neither is modern fantasy script."},
+    {"from": "weighing-of-the-heart", "to": "nefertari-before-the-gods", "why": "Egyptian afterlife as text-image systems across papyrus and tomb painting."},
+    {"from": "weighing-of-the-heart", "to": "entity-maat", "why": "Maat is the measure on the scale."},
+    {"from": "nefertari-before-the-gods", "to": "athena-and-the-olive", "why": "Elite visual persuasion: queen among gods vs civic goddess of a named city."},
+    {"from": "horned-one-on-the-cauldron", "to": "entity-gundestrup", "why": "Object-first record for the cauldron itself."},
+    {"from": "horned-one-on-the-cauldron", "to": "newark-torc-and-power", "why": "Icon of a torc-bearer beside an actual Iron Age gold torc."},
+    {"from": "horned-one-on-the-cauldron", "to": "thresholds-of-the-otherworld", "why": "Keep archaeological Celtic plates distinct from medieval Irish literary Otherworlds."},
+    {"from": "thresholds-of-the-otherworld", "to": "janus-of-thresholds", "why": "Threshold as narrative technology across cultures — without collapsing them."},
+    {"from": "newark-torc-and-power", "to": "vesta-and-the-hearth", "why": "Status and continuity: precious metal display vs civic flame — different evidences of power."}
+  ]
+}

@@ -1,25 +1,35 @@
 # Mythos Learn
 
-Editorial marketing and learning companion for the Mythos app (in development), served at https://mythoslearn.com via Porkbun Secure Static Hosting.
+Editorial companion for the Mythos app (in development).
 
-Static HTML/CSS/JS — no paid infrastructure. Pushes to `main` redeploy automatically.
+## Deployable artifact (Mission 002+)
 
-## Local preview
-
-```bash
-python3 -m http.server 8080
-```
-
-Open http://127.0.0.1:8080
-
-## Rebuild generated pages
-
-After editing `content/articles.json`:
+The **public site** is built into `public/`.
 
 ```bash
 python3 scripts/build_site.py
+python3 scripts/serve_public.py
 ```
 
-## Branch policy (Mission 001)
+Open http://127.0.0.1:8765/
 
-Development for Mission 001 lives on `mission/001-extraordinary-foundation`. Do not merge to `main` until the Product Manager authorizes release.
+Editorial sources live in `editorial/` and are **not** copied into `public/`.
+
+Local draft preview (not for production):
+
+```bash
+python3 scripts/preview_editorial.py
+```
+
+## Branches
+
+- `mission/001-extraordinary-foundation` — Mission 001 milestone (draft PR #1)
+- `mission/002-from-functional-to-exceptional` — Mission 002 improvements (depends on Mission 001)
+
+Do not merge to `main` until Product Management authorizes release.
+
+**Release note:** Production static hosting should serve the `public/` directory (or an equivalent sync of that tree only). Serving the entire repository root would expose editorial source files.
+
+## Stack
+
+Static HTML/CSS/JS. Python build for templates, validation, and catalog generation. No paid CMS/database.

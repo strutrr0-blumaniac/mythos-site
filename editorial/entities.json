@@ -1,0 +1,64 @@
+{
+  "entities": [
+    {
+      "id": "entity-athena",
+      "name": "Athena",
+      "kind": "figure",
+      "tradition": "Greek",
+      "summary": "Olympian goddess of craft, strategy, and civic protection; patron of Athens in classical civic myth.",
+      "aliases": ["Pallas", "Pallas Athena", "Athene"],
+      "sources": ["Homeric Hymns; Apollodorus Library; Pausanias on Acropolis cults"],
+      "related_essays": ["athena-and-the-olive"]
+    },
+    {
+      "id": "entity-maat",
+      "name": "Maat",
+      "kind": "symbol",
+      "tradition": "Egyptian",
+      "summary": "Personification and principle of truth, balance, and cosmic order; iconographically the feather on the judgment scale.",
+      "aliases": ["Ma'at", "Mayet"],
+      "sources": ["Book of the Dead traditions; Papyrus of Ani judgment scene"],
+      "related_essays": ["weighing-of-the-heart"]
+    },
+    {
+      "id": "entity-janus",
+      "name": "Janus",
+      "kind": "figure",
+      "tradition": "Roman",
+      "summary": "Two-faced god of thresholds, beginnings, and the ritual gates of war and peace.",
+      "aliases": ["Ianus"],
+      "sources": ["Ovid Fasti 1; Livy 1.19"],
+      "related_essays": ["janus-of-thresholds"]
+    },
+    {
+      "id": "entity-yggdrasil",
+      "name": "Yggdrasil",
+      "kind": "symbol",
+      "tradition": "Norse",
+      "summary": "The world-ash binding realms in Eddic cosmology — roots, wells, and creatures in relation.",
+      "aliases": ["World Tree", "Yggdrasill"],
+      "sources": ["Prose Edda Gylfaginning; Poetic Edda Grímnismál"],
+      "related_essays": ["yggdrasil-the-binding-tree"]
+    },
+    {
+      "id": "entity-gundestrup",
+      "name": "Gundestrup Cauldron",
+      "kind": "artifact",
+      "tradition": "Celtic",
+      "summary": "Silver Iron Age cauldron with complex plates; the antlered figure invites comparison, not hasty naming.",
+      "aliases": ["Gundestrupkedlen"],
+      "sources": ["National Museum of Denmark object history"],
+      "related_essays": ["horned-one-on-the-cauldron"]
+    },
+    {
+      "id": "entity-eleusis",
+      "name": "Eleusis",
+      "kind": "place",
+      "tradition": "Greek",
+      "summary": "Attic sanctuary city associated with Demeter and Persephone’s mysteries; public myth surrounds guarded rites.",
+      "aliases": ["Eleusinian Mysteries"],
+      "sources": ["Homeric Hymn to Demeter"],
+      "related_essays": ["persephone-and-the-return"]
+    }
+  ]
+}
