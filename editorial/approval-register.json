@@ -6,110 +6,110 @@
       "title": "Athena and the olive",
       "tradition": "Greek",
       "build_status": "published",
-      "approval_status": "awaiting_pm_signoff",
+      "approval_status": "pm_approved",
       "sources_count": 3,
       "image": true,
-      "pm_decision": "pending"
+      "pm_decision": "approved"
     },
     {
       "id": "persephone-and-the-return",
       "title": "Persephone and the return",
       "tradition": "Greek",
       "build_status": "published",
-      "approval_status": "awaiting_pm_signoff",
+      "approval_status": "pm_approved",
       "sources_count": 2,
       "image": true,
-      "pm_decision": "pending"
+      "pm_decision": "approved"
     },
     {
       "id": "janus-of-thresholds",
       "title": "Janus of thresholds",
       "tradition": "Roman",
       "build_status": "published",
-      "approval_status": "awaiting_pm_signoff",
+      "approval_status": "pm_approved",
       "sources_count": 2,
       "image": true,
-      "pm_decision": "pending"
+      "pm_decision": "approved"
     },
     {
       "id": "vesta-and-the-hearth",
       "title": "Vesta and the hearth",
       "tradition": "Roman",
       "build_status": "published",
-      "approval_status": "awaiting_pm_signoff",
+      "approval_status": "pm_approved",
       "sources_count": 2,
       "image": true,
-      "pm_decision": "pending"
+      "pm_decision": "approved"
     },
     {
       "id": "yggdrasil-the-binding-tree",
       "title": "Yggdrasil, the binding tree",
       "tradition": "Norse",
       "build_status": "published",
-      "approval_status": "awaiting_pm_signoff",
+      "approval_status": "pm_approved",
       "sources_count": 2,
       "image": true,
-      "pm_decision": "pending"
+      "pm_decision": "approved"
     },
     {
       "id": "ragnarok-as-recounted",
-      "title": "Ragnar\u00f6k as recounted",
+      "title": "Ragnarök as recounted",
       "tradition": "Norse",
       "build_status": "published",
-      "approval_status": "awaiting_pm_signoff",
+      "approval_status": "pm_approved",
       "sources_count": 2,
       "image": true,
-      "pm_decision": "pending"
+      "pm_decision": "approved"
     },
     {
       "id": "weighing-of-the-heart",
       "title": "The weighing of the heart",
       "tradition": "Egyptian",
       "build_status": "published",
-      "approval_status": "awaiting_pm_signoff",
+      "approval_status": "pm_approved",
       "sources_count": 2,
       "image": true,
-      "pm_decision": "pending"
+      "pm_decision": "approved"
     },
     {
       "id": "nefertari-before-the-gods",
       "title": "Nefertari before the gods",
       "tradition": "Egyptian",
       "build_status": "published",
-      "approval_status": "awaiting_pm_signoff",
+      "approval_status": "pm_approved",
       "sources_count": 2,
       "image": true,
-      "pm_decision": "pending"
+      "pm_decision": "approved"
     },
     {
       "id": "horned-one-on-the-cauldron",
       "title": "The horned one on the cauldron",
       "tradition": "Celtic",
       "build_status": "published",
-      "approval_status": "awaiting_pm_signoff",
+      "approval_status": "pm_approved",
       "sources_count": 3,
       "image": true,
-      "pm_decision": "pending"
+      "pm_decision": "approved"
     },
     {
       "id": "thresholds-of-the-otherworld",
       "title": "Thresholds of the Otherworld",
       "tradition": "Celtic",
       "build_status": "published",
-      "approval_status": "awaiting_pm_signoff",
+      "approval_status": "pm_approved",
       "sources_count": 3,
       "image": true,
-      "pm_decision": "pending"
+      "pm_decision": "approved"
     },
     {
       "id": "newark-torc-and-power",
       "title": "The Newark torc and power",
       "tradition": "Celtic",
       "build_status": "published",
-      "approval_status": "awaiting_pm_signoff",
+      "approval_status": "pm_approved",
       "sources_count": 2,
       "image": true,
-      "pm_decision": "pending"
+      "pm_decision": "approved"
     },
     {
       "id": "poseidon-of-the-shore",
