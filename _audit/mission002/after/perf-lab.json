@@ -1,0 +1,106 @@
+[
+  {
+    "page": "home",
+    "url": "/",
+    "viewport": "390x844",
+    "dcl": 9,
+    "load": 14,
+    "transfer": 803831,
+    "requests": 13,
+    "jsBytes": 4559,
+    "fontBytes": 249900,
+    "lcpMs": null,
+    "largest": [
+      {
+        "name": "articles/weighing-heart.webp",
+        "bytes": 457288
+      },
+      {
+        "name": "heroes/athena-khm.webp",
+        "bytes": 59362
+      },
+      {
+        "name": "brand/logo.webp",
+        "bytes": 13764
+      }
+    ],
+    "cls": 0,
+    "note": "Lab measurements via Chromium Performance API on localhost — not field CWV/INP."
+  },
+  {
+    "page": "article",
+    "url": "/articles/athena-and-the-olive.html",
+    "viewport": "390x844",
+    "dcl": 37,
+    "load": 56,
+    "transfer": 344839,
+    "requests": 11,
+    "jsBytes": 2855,
+    "fontBytes": 249900,
+    "lcpMs": null,
+    "largest": [
+      {
+        "name": "heroes/athena-khm.webp",
+        "bytes": 59362
+      },
+      {
+        "name": "brand/logo.webp",
+        "bytes": 13764
+      }
+    ],
+    "cls": 0,
+    "note": "Lab measurements via Chromium Performance API on localhost — not field CWV/INP."
+  },
+  {
+    "page": "tradition",
+    "url": "/explore/greek.html",
+    "viewport": "390x844",
+    "dcl": 7,
+    "load": 11,
+    "transfer": 573592,
+    "requests": 12,
+    "jsBytes": 1874,
+    "fontBytes": 249900,
+    "lcpMs": null,
+    "largest": [
+      {
+        "name": "heroes/parthenon-east.webp",
+        "bytes": 177460
+      },
+      {
+        "name": "heroes/athena-khm.webp",
+        "bytes": 59362
+      },
+      {
+        "name": "traditions/greek-athena.webp",
+        "bytes": 52274
+      },
+      {
+        "name": "brand/logo.webp",
+        "bytes": 13764
+      }
+    ],
+    "cls": 0,
+    "note": "Lab measurements via Chromium Performance API on localhost — not field CWV/INP."
+  },
+  {
+    "page": "search",
+    "url": "/search.html",
+    "viewport": "390x844",
+    "dcl": 8,
+    "load": 17,
+    "transfer": 300677,
+    "requests": 11,
+    "jsBytes": 6144,
+    "fontBytes": 249900,
+    "lcpMs": null,
+    "largest": [
+      {
+        "name": "brand/logo.webp",
+        "bytes": 13764
+      }
+    ],
+    "cls": 0,
+    "note": "Lab measurements via Chromium Performance API on localhost — not field CWV/INP."
+  }
+]

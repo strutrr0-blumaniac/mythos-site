@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ canonical }}">
+{{ robots_meta }}
+<meta property="og:site_name" content="Mythos Learn">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:type" content="{{ og_type }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ og_image }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3eee6">
+<link rel="icon" href="{{ root }}assets/images/brand/favicon-64.png" type="image/png">
+{{ preload }}
+<link rel="stylesheet" href="{{ root }}css/mythos.css?v={{ v }}">
+<script src="{{ root }}js/site.js?v={{ v }}" defer></script>
+</head>
+<body{{ body_attrs }}>
+<a class="skip-link" href="#main">Skip to content</a>
+{{ preview_flag }}

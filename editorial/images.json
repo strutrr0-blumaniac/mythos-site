@@ -1,0 +1,137 @@
+{
+  "note": "Registry of every displayed image. Build fails if a used image lacks alt, credit or license.",
+  "images": {
+    "athena-amphora": {
+      "alt": "Black-figure prize amphora: Athena strides forward with raised spear and round shield between two columns topped with roosters",
+      "object": "Panathenaic prize amphora",
+      "maker": "Attributed to the Euphiletos Painter",
+      "date": "ca. 530 BCE",
+      "culture": "Greek, Attic",
+      "medium": "Terracotta, black-figure",
+      "collection": "The Metropolitan Museum of Art, New York",
+      "accession": "14.130.12",
+      "credit": "The Met · Rogers Fund, 1914",
+      "license": "Public domain (Met Open Access)",
+      "source_url": "https://www.metmuseum.org/art/collection/search/248902"
+    },
+    "eleusinian-relief": {
+      "alt": "Tall marble relief: Demeter, holding a sceptre, and Persephone, holding a torch, stand either side of a youth",
+      "object": "The Great Eleusinian Relief, Roman copy",
+      "date": "ca. 27 BCE–14 CE, after a Greek original of ca. 450–425 BCE",
+      "culture": "Roman, Augustan",
+      "medium": "Marble fragments set in a cast of the original",
+      "collection": "The Metropolitan Museum of Art, New York",
+      "accession": "14.130.9",
+      "credit": "The Met · Rogers Fund, 1914",
+      "license": "Public domain (Met Open Access)",
+      "source_url": "https://www.metmuseum.org/art/collection/search/248899"
+    },
+    "nauny-weighing": {
+      "alt": "Painted papyrus: Nauny stands beside a balance while jackal-headed Anubis steadies the scales before the enthroned Osiris",
+      "object": "Book of the Dead of Nauny",
+      "date": "ca. 1050 BCE",
+      "culture": "Egyptian, Third Intermediate Period",
+      "medium": "Papyrus, paint",
+      "collection": "The Metropolitan Museum of Art, New York",
+      "accession": "30.3.31",
+      "credit": "The Met · Rogers Fund, 1930",
+      "license": "Public domain (Met Open Access)",
+      "source_url": "https://www.metmuseum.org/art/collection/search/548344"
+    },
+    "janus-vatican": {
+      "alt": "Marble double-faced head of Janus, two bearded profiles looking in opposite directions",
+      "object": "Double-faced head of Janus",
+      "collection": "Vatican Museums",
+      "credit": "Photo: Fubar Obfusco · Wikimedia Commons",
+      "license": "Public domain",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Janus-Vatican.jpg"
+    },
+    "vesta-priestess": {
+      "alt": "Weathered marble head of a woman wearing the layered headband and veil of a Vestal priestess",
+      "object": "Head from a portrait statue of a veiled priestess of Vesta",
+      "culture": "Roman",
+      "medium": "Marble",
+      "collection": "British Museum",
+      "credit": "Photo: APK · Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Marble_head_from_a_portrait_statue_of_a_veiled_priestess_of_the_goddess_Vesta,_British_Museum.jpg"
+    },
+    "yggdrasil-heine": {
+      "alt": "Engraving of a great ash tree whose crown encircles a mountain world, with a serpent coiled among its roots",
+      "object": "The Ash Yggdrasil",
+      "maker": "Friedrich Wilhelm Heine",
+      "date": "1886",
+      "culture": "Modern illustration of a medieval text, not a Norse artefact",
+      "medium": "Engraving, from Wägner, Asgard and the Gods",
+      "credit": "F. W. Heine · Wikimedia Commons",
+      "license": "Public domain",
+      "source_url": "https://commons.wikimedia.org/wiki/File:The_Ash_Yggdrasil_by_Friedrich_Wilhelm_Heine.jpg"
+    },
+    "rok-stone": {
+      "alt": "Tall granite runestone densely covered in rows of red-painted runes",
+      "object": "The Rök runestone",
+      "date": "9th century CE",
+      "culture": "Viking Age, Östergötland, Sweden",
+      "medium": "Granite",
+      "credit": "Photo: Bengt Olof Åradsson · Wikimedia Commons",
+      "license": "CC BY 1.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:R%C3%B6kstenen_1.JPG"
+    },
+    "nefertari": {
+      "alt": "Wall painting of Queen Nefertari in a white gown and vulture headdress, hands raised in greeting",
+      "object": "Queen Nefertari, wall painting in her tomb (QV66)",
+      "date": "ca. 1255 BCE",
+      "culture": "Egyptian, New Kingdom, Dynasty 19",
+      "medium": "Painted plaster",
+      "credit": "The Yorck Project · Wikimedia Commons",
+      "license": "Public domain",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Maler_der_Grabkammer_der_Nefertari_004.jpg"
+    },
+    "gundestrup-cernunnos": {
+      "alt": "Silver plate in high relief: a seated antlered figure holds a torc and a serpent, surrounded by animals",
+      "object": "Gundestrup Cauldron, interior plate A",
+      "date": "2nd–1st century BCE",
+      "culture": "European Iron Age; found in Himmerland, Denmark",
+      "medium": "Silver, partly gilded",
+      "collection": "National Museum of Denmark",
+      "credit": "Photo: Nationalmuseet / Fuzzypeg · Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gundestrup_antlered_figure.jpg"
+    },
+    "newark-torc": {
+      "alt": "Twisted gold neck-ring with two large ring terminals decorated in relief",
+      "object": "The Newark Torc",
+      "date": "Iron Age",
+      "culture": "Found near Newark-on-Trent, England",
+      "medium": "Gold alloy",
+      "credit": "Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Newark_torc.jpg"
+    },
+    "athena-amphora-detail": {
+      "alt": "Detail of a black-figure prize amphora: Athena strides forward with raised spear and round shield; a painted inscription runs down the column beside her",
+      "object": "Panathenaic prize amphora",
+      "maker": "Attributed to the Euphiletos Painter",
+      "date": "ca. 530 BCE",
+      "culture": "Greek, Attic",
+      "medium": "Terracotta, black-figure",
+      "collection": "The Metropolitan Museum of Art, New York",
+      "accession": "14.130.12",
+      "credit": "The Met · Rogers Fund, 1914",
+      "license": "Public domain (Met Open Access)",
+      "source_url": "https://www.metmuseum.org/art/collection/search/248902"
+    },
+    "nauny-weighing-detail": {
+      "alt": "Detail of a painted papyrus: jackal-headed Anubis kneels to steady a balance; a baboon sits on its beam and Osiris is enthroned at right",
+      "object": "Book of the Dead of Nauny",
+      "date": "ca. 1050 BCE",
+      "culture": "Egyptian, Third Intermediate Period",
+      "medium": "Papyrus, paint",
+      "collection": "The Metropolitan Museum of Art, New York",
+      "accession": "30.3.31",
+      "credit": "The Met · Rogers Fund, 1930",
+      "license": "Public domain (Met Open Access)",
+      "source_url": "https://www.metmuseum.org/art/collection/search/548344"
+    }
+  }
+}

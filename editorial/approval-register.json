@@ -1,0 +1,165 @@
+{
+  "generated_for": "mission-002",
+  "items": [
+    {
+      "id": "athena-and-the-olive",
+      "title": "Athena and the olive",
+      "tradition": "Greek",
+      "build_status": "published",
+      "approval_status": "awaiting_pm_signoff",
+      "sources_count": 3,
+      "image": true,
+      "pm_decision": "pending"
+    },
+    {
+      "id": "persephone-and-the-return",
+      "title": "Persephone and the return",
+      "tradition": "Greek",
+      "build_status": "published",
+      "approval_status": "awaiting_pm_signoff",
+      "sources_count": 2,
+      "image": true,
+      "pm_decision": "pending"
+    },
+    {
+      "id": "janus-of-thresholds",
+      "title": "Janus of thresholds",
+      "tradition": "Roman",
+      "build_status": "published",
+      "approval_status": "awaiting_pm_signoff",
+      "sources_count": 2,
+      "image": true,
+      "pm_decision": "pending"
+    },
+    {
+      "id": "vesta-and-the-hearth",
+      "title": "Vesta and the hearth",
+      "tradition": "Roman",
+      "build_status": "published",
+      "approval_status": "awaiting_pm_signoff",
+      "sources_count": 2,
+      "image": true,
+      "pm_decision": "pending"
+    },
+    {
+      "id": "yggdrasil-the-binding-tree",
+      "title": "Yggdrasil, the binding tree",
+      "tradition": "Norse",
+      "build_status": "published",
+      "approval_status": "awaiting_pm_signoff",
+      "sources_count": 2,
+      "image": true,
+      "pm_decision": "pending"
+    },
+    {
+      "id": "ragnarok-as-recounted",
+      "title": "Ragnar\u00f6k as recounted",
+      "tradition": "Norse",
+      "build_status": "published",
+      "approval_status": "awaiting_pm_signoff",
+      "sources_count": 2,
+      "image": true,
+      "pm_decision": "pending"
+    },
+    {
+      "id": "weighing-of-the-heart",
+      "title": "The weighing of the heart",
+      "tradition": "Egyptian",
+      "build_status": "published",
+      "approval_status": "awaiting_pm_signoff",
+      "sources_count": 2,
+      "image": true,
+      "pm_decision": "pending"
+    },
+    {
+      "id": "nefertari-before-the-gods",
+      "title": "Nefertari before the gods",
+      "tradition": "Egyptian",
+      "build_status": "published",
+      "approval_status": "awaiting_pm_signoff",
+      "sources_count": 2,
+      "image": true,
+      "pm_decision": "pending"
+    },
+    {
+      "id": "horned-one-on-the-cauldron",
+      "title": "The horned one on the cauldron",
+      "tradition": "Celtic",
+      "build_status": "published",
+      "approval_status": "awaiting_pm_signoff",
+      "sources_count": 3,
+      "image": true,
+      "pm_decision": "pending"
+    },
+    {
+      "id": "thresholds-of-the-otherworld",
+      "title": "Thresholds of the Otherworld",
+      "tradition": "Celtic",
+      "build_status": "published",
+      "approval_status": "awaiting_pm_signoff",
+      "sources_count": 3,
+      "image": true,
+      "pm_decision": "pending"
+    },
+    {
+      "id": "newark-torc-and-power",
+      "title": "The Newark torc and power",
+      "tradition": "Celtic",
+      "build_status": "published",
+      "approval_status": "awaiting_pm_signoff",
+      "sources_count": 2,
+      "image": true,
+      "pm_decision": "pending"
+    },
+    {
+      "id": "poseidon-of-the-shore",
+      "title": "Poseidon of the shore",
+      "tradition": "Greek",
+      "build_status": "draft",
+      "approval_status": "draft",
+      "sources_count": 1,
+      "image": false,
+      "pm_decision": "pending"
+    },
+    {
+      "id": "aeneas-and-pietas",
+      "title": "Aeneas and pietas",
+      "tradition": "Roman",
+      "build_status": "draft",
+      "approval_status": "draft",
+      "sources_count": 1,
+      "image": false,
+      "pm_decision": "pending"
+    },
+    {
+      "id": "freyja-and-desire",
+      "title": "Freyja and desire",
+      "tradition": "Norse",
+      "build_status": "draft",
+      "approval_status": "draft",
+      "sources_count": 1,
+      "image": false,
+      "pm_decision": "pending"
+    },
+    {
+      "id": "hathor-of-joy-and-danger",
+      "title": "Hathor of joy and danger",
+      "tradition": "Egyptian",
+      "build_status": "draft",
+      "approval_status": "draft",
+      "sources_count": 1,
+      "image": false,
+      "pm_decision": "pending"
+    },
+    {
+      "id": "brigid-of-fire-and-poetry",
+      "title": "Brigid of fire and poetry",
+      "tradition": "Celtic",
+      "build_status": "draft",
+      "approval_status": "draft",
+      "sources_count": 1,
+      "image": false,
+      "pm_decision": "pending"
+    }
+  ]
+}

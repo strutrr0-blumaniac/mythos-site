@@ -1,0 +1,15 @@
+{
+  "homeH1": "Athena and the olive",
+  "sections": 5,
+  "hasTodayWonder": false,
+  "hasQuiz": false,
+  "hasObjectOfDay": false,
+  "mailtoCount": 1,
+  "articleImgMaxH": "630px",
+  "relatedCount": 3,
+  "hasFootnotes": 0,
+  "emptyState": "No matches for “zzzz-no-match”.",
+  "draftHttp": 200,
+  "articlesJsonHttp": 200,
+  "catalogHasDraft": true
+}

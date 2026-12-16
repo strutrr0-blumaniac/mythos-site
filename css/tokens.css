@@ -1,0 +1,63 @@
+/* Mythos Learn design tokens — Mission 003 "The Mythological Journal".
+   A journal published by a museum: warm paper, near-black ink, one oxide accent,
+   one night tone used once per page. Every spacing and type value in the other
+   stylesheets resolves to a token here. */
+:root {
+  /* colour */
+  --paper: #f3eee6;
+  --paper-2: #e9e1d3;
+  --ink: #191613;
+  --ink-2: #3a342c;
+  --muted: #5d5448;
+  --rule: #cfc5b4;
+  --accent: #8a2f1f;
+  --night: #14110f;
+  --night-2: #24201c;
+  --night-ink: #f1eadf;
+  --night-muted: #bdb2a1;
+  --night-rule: #45403a;
+  --focus: #1f4f6b;
+  --mark: #ead9a6;
+  /* gallery tints: taken from the materials of each tradition's objects */
+  --gallery: var(--accent);
+
+  /* type families */
+  --display: "Fraunces", "Fraunces Fallback", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --text: "Source Serif 4", "Source Serif Fallback", "Iowan Old Style", Georgia, serif;
+  --ui: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+
+  /* type scale (fluid between 320px and 1440px) */
+  --t-label: 0.6875rem;
+  --t-meta: 0.8125rem;
+  --t-ui: 0.9375rem;
+  --t-body: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  --t-lede: clamp(1.1875rem, 1.1rem + 0.45vw, 1.375rem);
+  --t-h3: clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem);
+  --t-h2: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);
+  --t-h1: clamp(2.25rem, 1.5rem + 3.6vw, 4.5rem);
+  --t-hero: clamp(2.375rem, 1.35rem + 4.9vw, 5.25rem);
+  --t-giant: clamp(3rem, 1.2rem + 8.5vw, 8rem);
+
+  /* spacing rhythm (4px base) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section: clamp(3.5rem, 2rem + 6vw, 7.5rem);
+
+  /* layout */
+  --page: 86rem;
+  --measure: 39rem;
+  --tap: 2.75rem;
+
+  /* motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --fast: 160ms;
+  --slow: 420ms;
+}

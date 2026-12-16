@@ -1,0 +1,9 @@
+.DS_Store
+screenshots/
+node_modules/
+package-lock.json
+package.json
+*.log
+# build outputs: regenerate with scripts/build_site.py
+preview/
+public/

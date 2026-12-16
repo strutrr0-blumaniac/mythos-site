@@ -1,0 +1,609 @@
+{
+  "generated": "2026-12-15T23:36:24.847Z",
+  "base": "http://127.0.0.1:8765",
+  "checks": [
+    {
+      "name": "axe: 0 violations across 11 page types × 2 viewports (WCAG 2.0–2.2 A/AA + best-practice rules)",
+      "pass": true,
+      "detail": "0 violations"
+    },
+    {
+      "name": "every page returns 200",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "one h1 per page, no skipped heading levels",
+      "pass": true,
+      "detail": "{}"
+    },
+    {
+      "name": "every image has an alt attribute",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal overflow at 390px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no standalone touch target under 24×24 CSS px at 390px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "200% text size: no horizontal scrolling on any page type",
+      "pass": true,
+      "detail": "{}"
+    },
+    {
+      "name": "first Tab reaches the skip link",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "closed mobile menu is inert (links not focusable)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "menu opens from keyboard; aria-expanded true; label reads Close",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "focus moves to the first menu link",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "page behind the menu is inert",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Tab stays inside the open menu (14 presses)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Escape closes the menu and returns focus to the toggle",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "menu marks the current location",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "challenge: no answer is pre-selected or revealed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "challenge (keyboard, wrong answer): status announces result and names the right answer",
+      "pass": true,
+      "detail": "Not this time. The answer is: An olive tree."
+    },
+    {
+      "name": "challenge: feedback uses text and symbols, not colour alone",
+      "pass": true,
+      "detail": "✕ Your answer | ✓ Correct answer"
+    },
+    {
+      "name": "challenge: explanation and source revealed; choices locked",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "challenge: answering does not jump the page",
+      "pass": true,
+      "detail": "scroll 2892 -> 2892"
+    },
+    {
+      "name": "challenge (correct answer): status reads Correct",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "discover: each press offers a different published essay",
+      "pass": true,
+      "detail": "articles/horned-one-on-the-cauldron.html then articles/janus-of-thresholds.html"
+    },
+    {
+      "name": "discover: target resolves",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "search initial state: count plus curated suggestions",
+      "pass": true,
+      "detail": "22 entries in the archive. Type to search, or narrow by tradition and type. / 4 suggestions"
+    },
+    {
+      "name": "search results: query echoed and match highlighted",
+      "pass": true,
+      "detail": "1 result for “olive”"
+    },
+    {
+      "name": "search matches aliases (Ma’at → Maat) and ignores diacritics (ragnarok → Ragnarök)",
+      "pass": true,
+      "detail": "Maat | Ragnarök as recounted"
+    },
+    {
+      "name": "search filters: type filter works without a query",
+      "pass": true,
+      "detail": "1 result in places"
+    },
+    {
+      "name": "search: empty filter combination explains itself; reset restores",
+      "pass": true,
+      "detail": "Nothing is filed under that combination yet."
+    },
+    {
+      "name": "search no-results: message offers recovery and suggestions stay visible",
+      "pass": true,
+      "detail": "Nothing matches “zzz-nope”. Check the spelling, try a single word, or reset the filters."
+    },
+    {
+      "name": "search: Escape clears the field; arrow keys move between filters",
+      "pass": true,
+      "detail": "5 results · Greek"
+    },
+    {
+      "name": "search: ?q= deep link runs the query",
+      "pass": true,
+      "detail": "The Newark torc and power"
+    },
+    {
+      "name": "search index holds no drafts",
+      "pass": true,
+      "detail": "{\"items\":22,\"drafts\":0}"
+    },
+    {
+      "name": "essay: every inline note has a matching source (3 and 3)",
+      "pass": true,
+      "detail": "3 refs / 3 notes"
+    },
+    {
+      "name": "essay: note link jumps to the source; return link comes back to the sentence",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "essay: reading progress advances from 0 to 100",
+      "pass": true,
+      "detail": "0 -> 100"
+    },
+    {
+      "name": "essay: connected discoveries each state what they are and why (3 doors, 3 reasons)",
+      "pass": true,
+      "detail": "ESSAY GREEK | ESSAY ROMAN | FIGURE GREEK"
+    },
+    {
+      "name": "essay: all connected links resolve",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "essay (390px): headline and introduction visible in the first viewport",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced motion: menu is fully visible at once",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "without JavaScript: no content is hidden (baseline hid sections until a scroll observer fired)",
+      "pass": true,
+      "detail": "0 hidden elements"
+    },
+    {
+      "name": "without JavaScript: search page offers browse links",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "drafts and editorial sources are not in the artifact (all 404)",
+      "pass": true,
+      "detail": "{\"draft\":404,\"draftsDir\":404,\"editorial\":404,\"daily\":404,\"masters\":404,\"register\":404}"
+    },
+    {
+      "name": "SEO metadata present (title, description, canonical, og:image, og:type article, lang)",
+      "pass": true,
+      "detail": "https://mythoslearn.com/articles/athena-and-the-olive.html"
+    },
+    {
+      "name": "og:image file exists",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "preview pages are noindex and preview robots.txt disallows crawling",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sitemap: all 30 URLs resolve",
+      "pass": true,
+      "detail": "0 broken"
+    },
+    {
+      "name": "image attribution: every figure carries a credit and licence",
+      "pass": true,
+      "detail": "Panathenaic prize amphora · ca. 530 BCE · The Met · Rogers Fund, 1914 · Public domain (Met Open Access)"
+    },
+    {
+      "name": "internal links: 33 distinct targets resolve",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "missing pages return the designed 404 page with status 404",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legal page /privacy.html keeps its text",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legal page /terms.html keeps its text",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legal page /support.html keeps its text",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legal page /delete-account.html keeps its text",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "release build refuses to publish essays awaiting PM sign-off (exit 1, nothing written)",
+      "pass": true,
+      "detail": "RELEASE BLOCKED: content is awaiting PM sign-off."
+    },
+    {
+      "name": "release pipeline (dry run in a temp dir, as if approved): builds, indexable, no preview banner",
+      "pass": true,
+      "detail": "{\"exit\":0,\"files\":126,\"html\":31,\"noindex\":0,\"leak\":0,\"draftRef\":0,\"bytes\":10139411}"
+    },
+    {
+      "name": "release dry run: no editorial sources, masters or draft references in the artifact",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "axe": {
+    "home@mobile": {
+      "violations": [],
+      "passes": 45
+    },
+    "essay-portrait@mobile": {
+      "violations": [],
+      "passes": 44
+    },
+    "essay-landscape@mobile": {
+      "violations": [],
+      "passes": 44
+    },
+    "essay-text@mobile": {
+      "violations": [],
+      "passes": 44
+    },
+    "essays@mobile": {
+      "violations": [],
+      "passes": 38
+    },
+    "hub@mobile": {
+      "violations": [],
+      "passes": 35
+    },
+    "gallery@mobile": {
+      "violations": [],
+      "passes": 38
+    },
+    "record@mobile": {
+      "violations": [],
+      "passes": 40
+    },
+    "search@mobile": {
+      "violations": [],
+      "passes": 45
+    },
+    "legal@mobile": {
+      "violations": [],
+      "passes": 36
+    },
+    "support@mobile": {
+      "violations": [],
+      "passes": 35
+    },
+    "home@desktop": {
+      "violations": [],
+      "passes": 45
+    },
+    "essay-portrait@desktop": {
+      "violations": [],
+      "passes": 43
+    },
+    "essay-landscape@desktop": {
+      "violations": [],
+      "passes": 43
+    },
+    "essay-text@desktop": {
+      "violations": [],
+      "passes": 43
+    },
+    "essays@desktop": {
+      "violations": [],
+      "passes": 36
+    },
+    "hub@desktop": {
+      "violations": [],
+      "passes": 33
+    },
+    "gallery@desktop": {
+      "violations": [],
+      "passes": 37
+    },
+    "record@desktop": {
+      "violations": [],
+      "passes": 38
+    },
+    "search@desktop": {
+      "violations": [],
+      "passes": 44
+    },
+    "legal@desktop": {
+      "violations": [],
+      "passes": 34
+    },
+    "support@desktop": {
+      "violations": [],
+      "passes": 33
+    }
+  },
+  "targets": {
+    "home": [],
+    "essay-portrait": [],
+    "essay-landscape": [],
+    "essay-text": [],
+    "essays": [],
+    "hub": [],
+    "gallery": [],
+    "record": [],
+    "search": [],
+    "legal": [],
+    "support": []
+  },
+  "textResize": {
+    "home": {
+      "overflow": 0
+    },
+    "essay-portrait": {
+      "overflow": 0
+    },
+    "essay-landscape": {
+      "overflow": 0
+    },
+    "essay-text": {
+      "overflow": 0
+    },
+    "essays": {
+      "overflow": 0
+    },
+    "hub": {
+      "overflow": 0
+    },
+    "gallery": {
+      "overflow": 0
+    },
+    "record": {
+      "overflow": 0
+    },
+    "search": {
+      "overflow": 0
+    },
+    "legal": {
+      "overflow": 0
+    },
+    "support": {
+      "overflow": 0
+    }
+  },
+  "pages": {
+    "home": {
+      "status": 200,
+      "headings": {
+        "h1": 1,
+        "skipped": false
+      },
+      "imgsWithoutAlt": 0,
+      "overflow": false
+    },
+    "essay-portrait": {
+      "status": 200,
+      "headings": {
+        "h1": 1,
+        "skipped": false
+      },
+      "imgsWithoutAlt": 0,
+      "overflow": false
+    },
+    "essay-landscape": {
+      "status": 200,
+      "headings": {
+        "h1": 1,
+        "skipped": false
+      },
+      "imgsWithoutAlt": 0,
+      "overflow": false
+    },
+    "essay-text": {
+      "status": 200,
+      "headings": {
+        "h1": 1,
+        "skipped": false
+      },
+      "imgsWithoutAlt": 0,
+      "overflow": false
+    },
+    "essays": {
+      "status": 200,
+      "headings": {
+        "h1": 1,
+        "skipped": false
+      },
+      "imgsWithoutAlt": 0,
+      "overflow": false
+    },
+    "hub": {
+      "status": 200,
+      "headings": {
+        "h1": 1,
+        "skipped": false
+      },
+      "imgsWithoutAlt": 0,
+      "overflow": false
+    },
+    "gallery": {
+      "status": 200,
+      "headings": {
+        "h1": 1,
+        "skipped": false
+      },
+      "imgsWithoutAlt": 0,
+      "overflow": false
+    },
+    "record": {
+      "status": 200,
+      "headings": {
+        "h1": 1,
+        "skipped": false
+      },
+      "imgsWithoutAlt": 0,
+      "overflow": false
+    },
+    "search": {
+      "status": 200,
+      "headings": {
+        "h1": 1,
+        "skipped": false
+      },
+      "imgsWithoutAlt": 0,
+      "overflow": false
+    },
+    "legal": {
+      "status": 200,
+      "headings": {
+        "h1": 1,
+        "skipped": false
+      },
+      "imgsWithoutAlt": 0,
+      "overflow": false
+    },
+    "support": {
+      "status": 200,
+      "headings": {
+        "h1": 1,
+        "skipped": false
+      },
+      "imgsWithoutAlt": 0,
+      "overflow": false
+    }
+  },
+  "challenge": {
+    "status": "Not this time. The answer is: An olive tree.",
+    "wrongFlag": "✕ Your answer",
+    "rightFlag": "✓ Correct answer",
+    "pressed": "true",
+    "disabled": true,
+    "reveal": true,
+    "source": "Source: Pseudo-Apollodorus, Library 3.14.1; compare Herodotus, Histories 8.55.",
+    "y": 2892
+  },
+  "search": {
+    "initial": "22 entries in the archive. Type to search, or narrow by tradition and type.",
+    "suggestions": 4,
+    "olive": "1 result for “olive”",
+    "marks": 2,
+    "alias": "Maat",
+    "diacritic": "Ragnarök as recounted",
+    "filterPlace": "1 result in places",
+    "placeFirst": "Eleusis",
+    "filterNone": "Nothing is filed under that combination yet.",
+    "afterReset": "22 entries in the archive. Type to search, or narrow by tradition and type.",
+    "empty": "Nothing matches “zzz-nope”. Check the spelling, try a single word, or reset the filters.",
+    "emptySuggest": true,
+    "afterEscape": "",
+    "arrowFilter": "5 results · Greek",
+    "deepLink": "The Newark torc and power",
+    "catalog": {
+      "items": 22,
+      "drafts": 0
+    }
+  },
+  "essay": {
+    "refs": 3,
+    "notes": 3,
+    "atNote": true,
+    "back": true,
+    "progress": [
+      0,
+      100
+    ],
+    "doors": 3,
+    "doorWhy": 3,
+    "doorLabels": [
+      "ESSAY\nGREEK",
+      "ESSAY\nROMAN",
+      "FIGURE\nGREEK"
+    ],
+    "firstViewportHasText": true,
+    "doorStatus": [
+      200,
+      200,
+      200
+    ]
+  },
+  "protection": {
+    "draft": 404,
+    "draftsDir": 404,
+    "editorial": 404,
+    "daily": 404,
+    "masters": 404,
+    "register": 404
+  },
+  "seo": {
+    "title": "Athena and the olive | Mythos Learn",
+    "desc": "Herodotus and later mythographers preserve the contest between Athena and Poseidon for Athens, decided by the gift of the olive.",
+    "canon": "https://mythoslearn.com/articles/athena-and-the-olive.html",
+    "og": "https://mythoslearn.com/assets/img/athena-amphora-1400.jpg",
+    "ogType": "article",
+    "robots": "noindex, nofollow",
+    "lang": "en"
+  },
+  "releaseDryRun": {
+    "exit": 0,
+    "files": 126,
+    "html": 31,
+    "noindex": 0,
+    "leak": 0,
+    "draftRef": 0,
+    "bytes": 10139411
+  },
+  "summary": {
+    "passed": 56,
+    "failed": 0
+  }
+}

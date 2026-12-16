@@ -1,0 +1,147 @@
+{
+  "athena-amphora-detail": {
+    "width": 2000,
+    "height": 1700,
+    "widths": [
+      400,
+      640,
+      800,
+      1100,
+      1400,
+      2000
+    ],
+    "fallback": "athena-amphora-detail-1400.jpg"
+  },
+  "athena-amphora": {
+    "width": 1871,
+    "height": 2400,
+    "widths": [
+      400,
+      640,
+      800,
+      1100,
+      1400,
+      1871
+    ],
+    "fallback": "athena-amphora-1400.jpg"
+  },
+  "eleusinian-relief": {
+    "width": 2000,
+    "height": 2908,
+    "widths": [
+      400,
+      640,
+      800,
+      1100,
+      1400,
+      2000
+    ],
+    "fallback": "eleusinian-relief-1400.jpg"
+  },
+  "gundestrup-cernunnos": {
+    "width": 1400,
+    "height": 1018,
+    "widths": [
+      400,
+      640,
+      800,
+      1100,
+      1400
+    ],
+    "fallback": "gundestrup-cernunnos-1400.jpg"
+  },
+  "janus-vatican": {
+    "width": 1400,
+    "height": 1050,
+    "widths": [
+      400,
+      640,
+      800,
+      1100,
+      1400
+    ],
+    "fallback": "janus-vatican-1400.jpg"
+  },
+  "nauny-weighing-detail": {
+    "width": 2100,
+    "height": 1560,
+    "widths": [
+      400,
+      640,
+      800,
+      1100,
+      1400,
+      2000
+    ],
+    "fallback": "nauny-weighing-detail-1400.jpg"
+  },
+  "nauny-weighing": {
+    "width": 2400,
+    "height": 1272,
+    "widths": [
+      400,
+      640,
+      800,
+      1100,
+      1400,
+      2000
+    ],
+    "fallback": "nauny-weighing-1400.jpg"
+  },
+  "nefertari": {
+    "width": 951,
+    "height": 1400,
+    "widths": [
+      400,
+      640,
+      800,
+      951
+    ],
+    "fallback": "nefertari-951.jpg"
+  },
+  "newark-torc": {
+    "width": 1400,
+    "height": 679,
+    "widths": [
+      400,
+      640,
+      800,
+      1100,
+      1400
+    ],
+    "fallback": "newark-torc-1400.jpg"
+  },
+  "rok-stone": {
+    "width": 1050,
+    "height": 1400,
+    "widths": [
+      400,
+      640,
+      800,
+      1050
+    ],
+    "fallback": "rok-stone-1050.jpg"
+  },
+  "vesta-priestess": {
+    "width": 1009,
+    "height": 1400,
+    "widths": [
+      400,
+      640,
+      800,
+      1009
+    ],
+    "fallback": "vesta-priestess-1009.jpg"
+  },
+  "yggdrasil-heine": {
+    "width": 1092,
+    "height": 1400,
+    "widths": [
+      400,
+      640,
+      800,
+      1092
+    ],
+    "fallback": "yggdrasil-heine-1092.jpg"
+  }
+}
