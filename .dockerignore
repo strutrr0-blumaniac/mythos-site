@@ -1,0 +1,13 @@
+.git
+.gitignore
+.dockerignore
+Dockerfile
+node_modules
+preview
+public
+screenshots
+_audit
+docs
+media
+*.log
+.DS_Store
