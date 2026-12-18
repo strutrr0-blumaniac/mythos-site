@@ -237,9 +237,46 @@ class Site:
             parts = [meta.get("object"), meta.get("date"), meta["credit"].split(" · ")[0], meta["license"].split(" (")[0]]
         return " · ".join(p for p in parts if p)
 
+    # ---- structured data -------------------------------------------------
+    def json_ld(self, *, path, title, description, url, image, og_type, date=None):
+        """WebSite + Organization + BreadcrumbList on every page, plus an
+        Article node for essays. Dates are only emitted when supplied."""
+        graph = [
+            {"@type": "WebSite", "name": "Mythos Learn", "url": SITE, "description": description},
+            {"@type": "Organization", "name": "Mythos Learn", "url": SITE},
+        ]
+
+        trail = [part for part in path.split("/") if part]
+        items = [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE}]
+        for index, part in enumerate(trail, start=2):
+            items.append({
+                "@type": "ListItem",
+                "position": index,
+                "name": part.replace("-", " ").title(),
+                "item": SITE + "/".join(trail[: index - 1]),
+            })
+        graph.append({"@type": "BreadcrumbList", "itemListElement": items})
+
+        if og_type == "article":
+            article = {
+                "@type": "Article",
+                "headline": title,
+                "description": description,
+                "url": url,
+                "image": image,
+                "author": {"@type": "Organization", "name": "Mythos Learn"},
+                "publisher": {"@type": "Organization", "name": "Mythos Learn"},
+            }
+            if date:
+                article["datePublished"] = date
+            graph.append(article)
+
+        payload = json.dumps({"@context": "https://schema.org", "@graph": graph})
+        return f'<script type="application/ld+json">{payload}</script>'
+
     # ---- chrome ----------------------------------------------------------
     def shell(self, *, title, description, path, root, current, body, og_image=None, og_type="website",
-              preload="", tradition=None, index=True):
+              preload="", tradition=None, index=True, date=None):
         canon = SITE + path
         og = SITE + "assets/img/" + self.manifest[og_image or "athena-amphora-detail"]["fallback"]
         robots = '<meta name="robots" content="noindex, nofollow">' if (self.preview or not index) else ""
@@ -257,6 +294,9 @@ class Site:
         ctx = {
             "title": esc(title), "description": esc(description), "canonical": canon, "og_type": og_type,
             "og_image": og, "root": root, "robots_meta": robots, "preload": preload, "v": self.assets_v,
+            "twitter_title": esc(title), "twitter_description": esc(description), "twitter_image": og,
+            "json_ld": self.json_ld(path=path or "/", title=esc(title), description=esc(description),
+                                    url=canon, image=og, og_type=og_type, date=date),
             "body_attrs": f' data-tradition="{tradition}"' if tradition else "",
             "cur_home": cur("home"), "cur_explore": cur("explore"), "cur_essays": cur("essays"),
             "cur_search": cur("search"), "cur_app": cur("app"), "year": str(YEAR), "preview_flag": flag,
