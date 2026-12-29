@@ -242,20 +242,21 @@ class Site:
         """WebSite + Organization + BreadcrumbList on every page, plus an
         Article node for essays. Dates are only emitted when supplied."""
         graph = [
-            {"@type": "WebSite", "name": "Mythos Learn", "url": SITE, "description": description},
+            {"@type": "WebSite", "name": "Mythos Learn", "url": SITE},
             {"@type": "Organization", "name": "Mythos Learn", "url": SITE},
         ]
 
-        trail = [part for part in path.split("/") if part]
-        items = [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE}]
-        for index, part in enumerate(trail, start=2):
-            items.append({
-                "@type": "ListItem",
-                "position": index,
-                "name": part.replace("-", " ").title(),
-                "item": SITE + "/".join(trail[: index - 1]),
-            })
-        graph.append({"@type": "BreadcrumbList", "itemListElement": items})
+        if path.strip("/"):
+            items = [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE}]
+            section = path.split("/")[0]
+            hubs = {"articles": ("Essays", "articles/"), "explore": ("Galleries", "explore/"),
+                    "entities": ("Galleries", "explore/")}
+            if section in hubs and path != hubs[section][1]:
+                name, hub = hubs[section]
+                items.append({"@type": "ListItem", "position": 2, "name": name, "item": SITE + hub})
+            items.append({"@type": "ListItem", "position": len(items) + 1,
+                          "name": title.split(" | ")[0], "item": url})
+            graph.append({"@type": "BreadcrumbList", "itemListElement": items})
 
         if og_type == "article":
             article = {
@@ -271,7 +272,7 @@ class Site:
                 article["datePublished"] = date
             graph.append(article)
 
-        payload = json.dumps({"@context": "https://schema.org", "@graph": graph})
+        payload = json.dumps({"@context": "https://schema.org", "@graph": graph}).replace("<", r"\u003c")
         return f'<script type="application/ld+json">{payload}</script>'
 
     # ---- chrome ----------------------------------------------------------
@@ -295,7 +296,7 @@ class Site:
             "title": esc(title), "description": esc(description), "canonical": canon, "og_type": og_type,
             "og_image": og, "root": root, "robots_meta": robots, "preload": preload, "v": self.assets_v,
             "twitter_title": esc(title), "twitter_description": esc(description), "twitter_image": og,
-            "json_ld": self.json_ld(path=path or "/", title=esc(title), description=esc(description),
+            "json_ld": self.json_ld(path=path or "/", title=title, description=description,
                                     url=canon, image=og, og_type=og_type, date=date),
             "body_attrs": f' data-tradition="{tradition}"' if tradition else "",
             "cur_home": cur("home"), "cur_explore": cur("explore"), "cur_essays": cur("essays"),
@@ -364,7 +365,7 @@ class Site:
 <aside class="invite invite--slim wrap" aria-label="The Mythos app">
   <div class="invite-inner">
     <img src="{root}assets/images/brand/logo-144.webp" width="144" height="144" alt="" loading="lazy">
-    <p>This essay stays free to read here. The Mythos app, in development, is planned to keep your place across pathways like this one. <a href="{root}index.html#app">About the app</a></p>
+    <p>This essay stays free to read here. Explore the stories, gods and places behind it in <a href="https://www.mythosarchive.org/">Mythos Archive</a>.</p>
   </div>
 </aside>'''
         return f'''
@@ -376,8 +377,9 @@ class Site:
     </div>
     <div class="invite-body">
       <p class="lede">Mythos Learn is the reading room. The Mythos app, now in development, is planned as the place to keep going: bookmarks, quizzes and side-by-side comparison of traditions.</p>
-      <p>It has not launched, and there is no sign-up form here. If you would like to hear when it does, write to us and a person will reply.</p>
+      <p>Visit Mythos Archive for app availability and early access.</p>
       <p class="invite-actions">
+        <a class="go" href="https://www.mythosarchive.org/">Explore Mythos Archive</a>
         <a class="go" href="mailto:support@struthersstudio.com?subject=Notify%20me%20about%20Mythos">Email for launch news</a>
         <a class="go" href="{root}support.html">Support and corrections</a>
       </p>
@@ -867,7 +869,7 @@ class Site:
 '''
         write(self.out / "search.html", self.shell(
             title="Search | Mythos Learn", description="Search Mythos Learn essays, figures, symbols, artifacts and places.",
-            path="search.html", root=root, current="search", body=body,
+            path="search.html", root=root, current="search", body=body, index=False,
         ))
 
     # ---- legal, 404 ------------------------------------------------------
@@ -928,13 +930,13 @@ class Site:
             write(self.out / "robots.txt", "# Editorial preview: not for indexing\nUser-agent: *\nDisallow: /\n")
         else:
             write(self.out / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
-        urls = ["", "explore/", "articles/", "search.html"] + [f"{n}.html" for n in LEGAL]
+        urls = ["", "explore/", "articles/"] + [f"{n}.html" for n in LEGAL]
         urls += [f"explore/{t['slug']}.html" for t in TRADITIONS if any(a["tradition"] == t["name"] for a in self.essays)]
         urls += [f"articles/{a['id']}.html" for a in self.essays]
         urls += [f"entities/{e['id']}.html" for e in self.entities]
         lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
         for u in urls:
-            lines += ["  <url>", f"    <loc>{SITE}{u}</loc>", f"    <lastmod>{TODAY}</lastmod>", "  </url>"]
+            lines += ["  <url>", f"    <loc>{SITE}{u}</loc>", "  </url>"]
         lines.append("</urlset>")
         write(self.out / "sitemap.xml", "\n".join(lines) + "\n")
 
